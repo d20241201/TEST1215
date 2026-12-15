@@ -9,7 +9,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 演示页面全部内容（HTML/CSS/JS 单文件，无外部依赖） |
+| `index.html` | 演示页面全部内容（HTML/CSS/JS 单文件，无外部依赖）：粒子网络背景、深浅主题、打字机标题、滚动动画、实时信息面板、交互实验室（粒子参数 + 渐变生成器） |
 | `CNAME` | GitHub Pages 自定义域名，内容为 `cloud1215.abrdns.com` |
 
 > 本地预览：双击 `index.html`，或 `python3 -m http.server 8080` 后访问 <http://localhost:8080>

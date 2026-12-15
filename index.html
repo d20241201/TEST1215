@@ -6,236 +6,410 @@
 <title>cloud1215 · Demo</title>
 <meta name="description" content="cloud1215.abrdns.com 演示页面 — GitHub Pages + Cloudflare">
 <style>
-  :root{
-    --bg1:#0b1020;
-    --bg2:#131a35;
-    --accent:#38f9d7;
-    --accent2:#7b6cff;
-    --text:#e9edff;
-    --muted:#9aa6c9;
-    --card:rgba(255,255,255,.06);
-    --border:rgba(255,255,255,.12);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    color:var(--text);
-    background:radial-gradient(1200px 800px at 20% 10%, #1b2350 0%, var(--bg1) 45%, #05070f 100%);
-    overflow:hidden;
-    position:relative;
-  }
-  /* 动态渐变光斑 */
-  .blob{
-    position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;
-    pointer-events:none;z-index:0;mix-blend-mode:screen;
-  }
-  .blob.a{width:520px;height:520px;background:var(--accent2);top:-140px;left:-120px;animation:float1 18s ease-in-out infinite}
-  .blob.b{width:460px;height:460px;background:#00c2ff;bottom:-160px;right:-100px;animation:float2 22s ease-in-out infinite}
-  .blob.c{width:360px;height:360px;background:var(--accent);top:40%;left:55%;animation:float3 26s ease-in-out infinite}
-  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.15)}}
-  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-90px,-50px) scale(1.1)}}
-  @keyframes float3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,80px) scale(.9)}}
-
-  #net{position:fixed;inset:0;z-index:1;pointer-events:none}
-
-  .wrap{
-    position:relative;z-index:2;height:100%;
-    display:flex;align-items:center;justify-content:center;padding:24px;
-  }
-  .card{
-    width:min(720px,100%);
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:24px;
-    padding:44px 40px;
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-    box-shadow:0 24px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
-    text-align:center;
-    animation:rise .8s cubic-bezier(.16,.84,.44,1) both;
-  }
-  @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
-
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:12.5px;letter-spacing:.4px;color:var(--accent);
-    border:1px solid rgba(56,249,215,.35);
-    background:rgba(56,249,215,.08);
-    padding:6px 14px;border-radius:999px;margin-bottom:22px;
-  }
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 1.6s infinite}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
-
-  h1{
-    font-size:clamp(30px,6vw,52px);line-height:1.12;font-weight:800;letter-spacing:-.5px;
-    background:linear-gradient(100deg,#fff 10%,var(--accent) 45%,var(--accent2) 90%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:14px;
-  }
-  .sub{color:var(--muted);font-size:clamp(14px,2.6vw,17px);min-height:1.6em}
-  .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-2px;margin-left:2px;animation:blink 1s step-end infinite}
-  @keyframes blink{50%{opacity:0}}
-
-  .grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-    gap:12px;margin-top:30px;
-  }
-  .stat{
-    background:rgba(255,255,255,.04);border:1px solid var(--border);
-    border-radius:14px;padding:14px 12px;text-align:left;
-  }
-  .stat .k{font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-  .stat .v{font-size:15px;font-weight:600;word-break:break-all;font-variant-numeric:tabular-nums}
-
-  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-  button{
-    font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:12px 22px;
-    border:1px solid transparent;transition:transform .15s ease, box-shadow .2s ease, background .2s;
-  }
-  button:active{transform:translateY(1px) scale(.99)}
-  .primary{
-    color:#04121a;background:linear-gradient(100deg,var(--accent),#5ff2c2);
-    box-shadow:0 10px 26px rgba(56,249,215,.28);
-  }
-  .primary:hover{box-shadow:0 14px 34px rgba(56,249,215,.42)}
-  .ghost{color:var(--text);background:rgba(255,255,255,.06);border-color:var(--border)}
-  .ghost:hover{background:rgba(255,255,255,.12)}
-
-  .foot{margin-top:26px;font-size:12px;color:var(--muted)}
-  .foot a{color:var(--accent);text-decoration:none}
-  .foot a:hover{text-decoration:underline}
-
-  @media(max-width:480px){.card{padding:32px 22px}}
-  @media(prefers-reduced-motion:reduce){.blob,.dot,.caret{animation:none}}
+:root{
+  --bg:#070a16; --bg2:#0e1430;
+  --fg:#e9edff; --muted:#97a3c7;
+  --card:rgba(255,255,255,.05);
+  --card2:rgba(255,255,255,.09);
+  --border:rgba(255,255,255,.12);
+  --accent:#38f9d7; --accent2:#7b6cff;
+  --shadow:0 24px 70px rgba(0,0,0,.5);
+  --navbg:rgba(7,10,22,.7);
+  --pt:150,210,255;
+}
+html[data-theme="light"]{
+  --bg:#eef1fb; --bg2:#dfe6ff;
+  --fg:#0d1330; --muted:#5a6485;
+  --card:rgba(255,255,255,.75);
+  --card2:rgba(255,255,255,.95);
+  --border:rgba(10,20,60,.12);
+  --shadow:0 18px 50px rgba(30,50,120,.15);
+  --navbg:rgba(238,241,251,.75);
+  --pt:90,120,200;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--fg);background:var(--bg);overflow-x:hidden;line-height:1.65;
+  transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+.bgfx{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:radial-gradient(1200px 800px at 18% 6%,var(--bg2) 0%,var(--bg) 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;mix-blend-mode:screen}
+.blob.a{width:520px;height:520px;background:var(--accent2);top:-140px;left:-120px;animation:f1 18s ease-in-out infinite}
+.blob.b{width:460px;height:460px;background:#00c2ff;bottom:-160px;right:-100px;animation:f2 22s ease-in-out infinite}
+.blob.c{width:340px;height:340px;background:var(--accent);top:45%;left:58%;animation:f3 26s ease-in-out infinite}
+html[data-theme="light"] .blob{opacity:.32;mix-blend-mode:normal}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.15)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-90px,-50px) scale(1.1)}}
+@keyframes f3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,80px) scale(.9)}}
+#net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:var(--navbg);border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s}
+nav.scrolled{border-bottom-color:var(--border)}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.logo{width:26px;height:26px;border-radius:8px;
+  background:conic-gradient(from 210deg,var(--accent),var(--accent2),#00c2ff,var(--accent));
+  box-shadow:0 0 16px rgba(56,249,215,.4)}
+.brand small{color:var(--muted);font-weight:500;font-size:12px}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-links a{padding:8px 12px;border-radius:9px;color:var(--muted);font-size:14px;transition:.2s}
+.nav-links a:hover{color:var(--fg);background:var(--card)}
+.nav-links a.active{color:var(--fg);background:var(--card2)}
+.iconbtn{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;cursor:pointer;
+  border:1px solid var(--border);background:var(--card);color:var(--fg);font-size:16px;transition:.2s}
+.iconbtn:hover{background:var(--card2);transform:translateY(-1px)}
+@media(max-width:720px){.nav-links{display:none}}
+section{padding:86px 0;position:relative}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px}
+h2.title{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
+.lead{color:var(--muted);max-width:640px}
+.reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1)}
+.reveal.in{opacity:1;transform:none}
+header.hero{padding-top:140px;padding-bottom:56px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent);
+  border:1px solid rgba(56,249,215,.35);background:rgba(56,249,215,.08);
+  padding:6px 14px;border-radius:999px;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.08;font-weight:850;letter-spacing:-1px;
+  background:linear-gradient(100deg,var(--fg) 8%,var(--accent) 46%,var(--accent2) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
+.sub{color:var(--muted);font-size:clamp(15px,2.6vw,18px);min-height:1.7em}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-2px;margin-left:2px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+button,.btn{font:inherit;font-weight:650;cursor:pointer;border-radius:12px;padding:12px 22px;
+  border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s}
+button:active{transform:translateY(1px) scale(.99)}
+.primary{color:#04121a;background:linear-gradient(100deg,var(--accent),#5ff2c2);box-shadow:0 10px 26px rgba(56,249,215,.28)}
+.primary:hover{box-shadow:0 14px 34px rgba(56,249,215,.42)}
+.ghost{color:var(--fg);background:var(--card);border-color:var(--border)}
+.ghost:hover{background:var(--card2)}
+.infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:40px;text-align:left}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+.stat .k{font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stat .v{font-size:15px;font-weight:650;word-break:break-all;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;
+  transition:transform .25s,box-shadow .25s,background .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);background:var(--card2)}
+.emoji{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(135deg,rgba(56,249,215,.18),rgba(123,108,255,.18));margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:34px}
+.big{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 16px}
+.big .num{font-size:clamp(30px,5vw,44px);font-weight:850;letter-spacing:-1px;
+  background:linear-gradient(100deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.big .lbl{color:var(--muted);font-size:13.5px;margin-top:4px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.panel h3{font-size:16px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:5px;border-radius:99px;background:var(--border);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);cursor:pointer}
+.switch{position:relative;width:44px;height:24px;border-radius:99px;background:var(--border);cursor:pointer;transition:.25s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}
+.switch.on{background:var(--accent)}
+.switch.on::after{left:23px}
+.gradbox{height:150px;border-radius:14px;border:1px solid var(--border);margin-bottom:14px;transition:background .4s}
+.code{display:block;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:12.5px;color:var(--muted);background:rgba(0,0,0,.25);border:1px solid var(--border);
+  border-radius:10px;padding:10px 12px;margin-bottom:12px}
+html[data-theme="light"] .code{background:rgba(10,20,60,.05)}
+.minibtns{display:flex;gap:10px;flex-wrap:wrap}
+.minibtns .btn{padding:9px 16px;font-size:13.5px}
+footer{padding:44px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13.5px;text-align:center}
+footer a{color:var(--accent)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:var(--card2);border:1px solid var(--border);color:var(--fg);
+  cursor:pointer;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(10px);font-size:18px}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.blob,.dot,.caret{animation:none}}
 </style>
 </head>
 <body>
-  <div class="blob a"></div>
-  <div class="blob b"></div>
-  <div class="blob c"></div>
-  <canvas id="net"></canvas>
+<div class="bgfx"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<canvas id="net"></canvas>
+<nav id="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="logo"></span> cloud1215 <small>/ demo</small></div>
+    <div class="nav-links" id="navlinks">
+      <a href="#home" class="active">首页</a>
+      <a href="#features">特性</a>
+      <a href="#stats">数据</a>
+      <a href="#lab">实验室</a>
+    </div>
+    <div class="iconbtn" id="theme" title="切换主题">🌙</div>
+  </div>
+</nav>
 
-  <main class="wrap">
-    <section class="card">
-      <span class="badge"><span class="dot"></span> ONLINE · GitHub Pages + Cloudflare</span>
-      <h1>cloud1215 Demo</h1>
-      <p class="sub"><span id="typed"></span><span class="caret"></span></p>
+<header class="hero wrap" id="home">
+  <span class="badge"><span class="dot"></span> ONLINE · GitHub Pages + Cloudflare</span>
+  <h1>cloud1215 Demo</h1>
+  <p class="sub"><span id="typed"></span><span class="caret"></span></p>
+  <div class="cta">
+    <a class="btn primary" href="#lab">进入实验室</a>
+    <button class="ghost" onclick="location.reload()">刷新页面</button>
+  </div>
+  <div class="infogrid">
+    <div class="stat"><div class="k">访问域名</div><div class="v" id="host">—</div></div>
+    <div class="stat"><div class="k">本地时间</div><div class="v" id="time">—</div></div>
+    <div class="stat"><div class="k">屏幕</div><div class="v" id="res">—</div></div>
+    <div class="stat"><div class="k">在线时长</div><div class="v" id="uptime">00:00</div></div>
+  </div>
+</header>
 
-      <div class="grid">
-        <div class="stat"><div class="k">访问域名</div><div class="v" id="host">—</div></div>
-        <div class="stat"><div class="k">本地时间</div><div class="v" id="time">—</div></div>
-        <div class="stat"><div class="k">屏幕</div><div class="v" id="res">—</div></div>
-        <div class="stat"><div class="k">在线时长</div><div class="v" id="uptime">01s</div></div>
+<section id="features" class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Features</span>
+    <h2 class="title">这个页面能做什么</h2>
+    <p class="lead">纯前端、零依赖、单文件。所有效果都由浏览器实时计算，不请求任何外部资源。</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal"><div class="emoji">🌌</div><h3>粒子网络背景</h3><p>Canvas 实时渲染的连线粒子，鼠标靠近会被吸引。</p></div>
+    <div class="card reveal"><div class="emoji">🎨</div><h3>深浅主题</h3><p>一键切换明暗配色，偏好写入 localStorage 记住。</p></div>
+    <div class="card reveal"><div class="emoji">⌨️</div><h3>打字机标题</h3><p>循环轮播的多行文案，纯 JS 实现。</p></div>
+    <div class="card reveal"><div class="emoji">📊</div><h3>滚动动画</h3><p>IntersectionObserver 触发卡片浮入与数字滚动。</p></div>
+    <div class="card reveal"><div class="emoji">🧪</div><h3>交互实验室</h3><p>实时调整粒子密度、开关连线与鼠标吸引。</p></div>
+    <div class="card reveal"><div class="emoji">📱</div><h3>响应式</h3><p>从手机到宽屏自适应，尊重降低动效偏好。</p></div>
+  </div>
+</section>
+
+<section id="stats" class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Numbers</span>
+    <h2 class="title">一些实时数字</h2>
+  </div>
+  <div class="stats">
+    <div class="big reveal"><div class="num" data-to="3">0</div><div class="lbl">文件数</div></div>
+    <div class="big reveal"><div class="num" data-to="100" data-suffix="%">0</div><div class="lbl">无外部依赖</div></div>
+    <div class="big reveal"><div class="num" data-to="60" data-suffix="fps">0</div><div class="lbl">背景目标帧率</div></div>
+    <div class="big reveal"><div class="num" id="ptcount">0</div><div class="lbl">当前粒子数</div></div>
+  </div>
+</section>
+
+<section id="lab" class="wrap">
+  <div class="reveal">
+    <span class="eyebrow">Lab</span>
+    <h2 class="title">交互实验室</h2>
+    <p class="lead">左边调背景粒子参数，右边生成随机渐变并一键复制 CSS。</p>
+  </div>
+  <div class="lab">
+    <div class="panel reveal">
+      <h3>✦ 粒子网络</h3>
+      <div class="row"><span>密度</span><input type="range" id="density" min="20" max="160" value="70"></div>
+      <div class="row"><span>连线</span><div class="switch on" id="sw-link"></div></div>
+      <div class="row"><span>鼠标吸引</span><div class="switch on" id="sw-mouse"></div></div>
+      <div class="row"><span>当前粒子</span><b id="ptcount2" style="color:var(--fg)">0</b></div>
+    </div>
+    <div class="panel reveal">
+      <h3>✦ 渐变生成器</h3>
+      <div class="gradbox" id="gradbox"></div>
+      <code class="code" id="gradcode">background: ...;</code>
+      <div class="minibtns">
+        <button class="btn primary" id="gen">随机</button>
+        <button class="btn ghost" id="copy">复制 CSS</button>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="btns">
-        <button class="primary" id="ping">Ping 一下</button>
-        <button class="ghost" onclick="location.reload()">刷新页面</button>
-      </div>
+<footer>
+  <div class="wrap">
+    cloud1215 · 单页演示 &nbsp;|&nbsp; 部署于 GitHub Pages，域名解析由 Cloudflare 提供<br>
+    <a href="https://github.com/d20241201/TEST1215" target="_blank" rel="noopener">github.com/d20241201/TEST1215</a>
+  </div>
+</footer>
 
-      <p class="foot" id="result">部署成功即可通过 <a href="https://cloud1215.abrdns.com">cloud1215.abrdns.com</a> 访问本页面。</p>
-    </section>
-  </main>
+<div class="totop" id="totop">↑</div>
 
 <script>
 (function(){
-  /* ---- 打字机 ---- */
-  var lines = [
-    "一个部署在 GitHub Pages 上的单页演示。",
-    "自定义域名 cloud1215.abrdns.com，由 Cloudflare 解析。",
-    "纯前端 · 零依赖 · 单文件 · 响应式。"
-  ];
-  var tEl = document.getElementById('typed'), li = 0, ci = 0, del = false;
-  function tick(){
-    var cur = lines[li];
-    if(!del){
-      ci++; tEl.textContent = cur.slice(0,ci);
-      if(ci === cur.length){ del = true; return setTimeout(tick, 1600); }
-      return setTimeout(tick, 55);
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+  var root=document.documentElement;
+
+  /* 主题切换 */
+  var tbtn=$('#theme');
+  if(localStorage.getItem('c1215-theme')==='light') root.setAttribute('data-theme','light');
+  function syncTheme(){ tbtn.textContent = root.getAttribute('data-theme')==='light' ? '☀️' : '🌙'; }
+  syncTheme();
+  tbtn.addEventListener('click',function(){
+    if(root.getAttribute('data-theme')==='light'){
+      root.removeAttribute('data-theme'); localStorage.setItem('c1215-theme','dark');
     } else {
-      ci--; tEl.textContent = cur.slice(0,ci);
-      if(ci === 0){ del = false; li = (li+1) % lines.length; return setTimeout(tick, 320); }
-      return setTimeout(tick, 26);
+      root.setAttribute('data-theme','light'); localStorage.setItem('c1215-theme','light');
     }
-  }
-  tick();
-
-  /* ---- 信息面板 ---- */
-  var t0 = Date.now();
-  function pad(n){return String(n).padStart(2,'0')}
-  function updateInfo(){
-    document.getElementById('host').textContent = location.host || 'localhost';
-    var d = new Date();
-    document.getElementById('time').textContent =
-      pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-    document.getElementById('res').textContent = innerWidth + ' × ' + innerHeight;
-    var s = Math.floor((Date.now()-t0)/1000);
-    document.getElementById('uptime').textContent = pad(Math.floor(s/60)) + ':' + pad(s%60);
-  }
-  updateInfo(); setInterval(updateInfo, 1000);
-
-  /* ---- Ping ---- */
-  var btn = document.getElementById('ping'), res = document.getElementById('result');
-  btn.addEventListener('click', function(){
-    var t = performance.now();
-    btn.disabled = true; res.textContent = '正在测试延迟…';
-    requestAnimationFrame(function(){
-      var ms = (performance.now()-t).toFixed(1);
-      res.textContent = '当前页面渲染延迟 ' + ms + ' ms · 域名 ' + (location.host || 'localhost') + ' 可访问 ✅';
-      btn.disabled = false;
-    });
+    syncTheme();
   });
 
-  /* ---- 粒子网络背景 ---- */
-  var c = document.getElementById('net'), ctx = c.getContext('2d');
-  var pts = [], W, H, DPR = Math.min(devicePixelRatio||1, 2);
-  function resize(){
-    W = c.width = innerWidth*DPR; H = c.height = innerHeight*DPR;
-    c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px';
-    var count = Math.min(90, Math.round(innerWidth*innerHeight/16000));
-    pts = [];
+  /* 打字机 */
+  var lines=["一个部署在 GitHub Pages 上的单页演示。","自定义域名 cloud1215.abrdns.com，由 Cloudflare 解析。","纯前端 · 零依赖 · 单文件 · 响应式。"];
+  var tEl=$('#typed'), li=0, ci=0, del=false;
+  (function tick(){
+    var cur=lines[li];
+    if(!del){
+      ci++; tEl.textContent=cur.slice(0,ci);
+      if(ci===cur.length){ del=true; return setTimeout(tick,1600); }
+      return setTimeout(tick,55);
+    }
+    ci--; tEl.textContent=cur.slice(0,ci);
+    if(ci===0){ del=false; li=(li+1)%lines.length; return setTimeout(tick,320); }
+    return setTimeout(tick,26);
+  })();
+
+  /* 实时信息 */
+  var t0=Date.now();
+  function pad(n){return String(n).padStart(2,'0')}
+  function info(){
+    $('#host').textContent=location.host||'localhost';
+    var d=new Date();
+    $('#time').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    $('#res').textContent=innerWidth+' × '+innerHeight;
+    var s=Math.floor((Date.now()-t0)/1000);
+    $('#uptime').textContent=pad(Math.floor(s/60))+':'+pad(s%60);
+  }
+  info(); setInterval(info,1000);
+
+  /* 滚动：导航样式、回到顶部、当前链接高亮 */
+  var nav=$('#nav'), totop=$('#totop');
+  var links=[].slice.call(document.querySelectorAll('#navlinks a'));
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('scrolled', y>10);
+    totop.classList.toggle('show', y>500);
+    var cur='';
+    links.forEach(function(a){
+      var el=document.getElementById(a.getAttribute('href').slice(1));
+      if(el && el.getBoundingClientRect().top<=120) cur=a.getAttribute('href').slice(1);
+    });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  totop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  /* 揭示动画 */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.18});
+  [].forEach.call(document.querySelectorAll('.reveal'),function(el){ io.observe(el); });
+
+  /* 数字滚动 */
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el=e.target, to=+el.getAttribute('data-to')||0, suf=el.getAttribute('data-suffix')||'';
+      if(!el.hasAttribute('data-to')) return;
+      var st=performance.now(), dur=1100;
+      (function step(now){
+        var p=Math.min(1,(now-st)/dur);
+        el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;
+        if(p<1) requestAnimationFrame(step);
+      })(st);
+    });
+  },{threshold:.5});
+  [].forEach.call(document.querySelectorAll('.big .num'),function(el){ cio.observe(el); });
+
+  /* 粒子网络背景 */
+  var c=$('#net'), ctx=c.getContext('2d'), DPR=Math.min(window.devicePixelRatio||1,2);
+  var W,H,pts=[], cfg={density:70,links:true,mouse:true}, mouse={x:-9999,y:-9999};
+  var LINK=130;
+  function build(){
+    var count=Math.round(cfg.density*Math.min(1.6,Math.max(.6,innerWidth/1200)));
+    pts=[];
     for(var i=0;i<count;i++) pts.push({
       x:Math.random()*W, y:Math.random()*H,
-      vx:(Math.random()-.5)*0.35*DPR, vy:(Math.random()-.5)*0.35*DPR,
-      r:(Math.random()*1.4+0.6)*DPR
+      vx:(Math.random()-.5)*.35*DPR, vy:(Math.random()-.5)*.35*DPR,
+      r:(Math.random()*1.4+.6)*DPR
     });
+    var a=$('#ptcount2'); if(a) a.textContent=count;
+    var b=$('#ptcount'); if(b) b.textContent=count;
   }
-  var mouse = {x:-9999,y:-9999};
-  addEventListener('mousemove',function(e){mouse.x=e.clientX*DPR;mouse.y=e.clientY*DPR});
-  addEventListener('mouseleave',function(){mouse.x=mouse.y=-9999});
-  addEventListener('resize',resize);
+  function resize(){
+    W=c.width=innerWidth*DPR; H=c.height=innerHeight*DPR;
+    c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
+    build();
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',function(e){ mouse.x=e.clientX*DPR; mouse.y=e.clientY*DPR; });
+  window.addEventListener('mouseleave',function(){ mouse.x=mouse.y=-9999; });
 
-  var LINK = 130*DPR;
   function frame(){
     ctx.clearRect(0,0,W,H);
+    var clr=(getComputedStyle(root).getPropertyValue('--pt')||'150,210,255').trim();
     for(var i=0;i<pts.length;i++){
-      var p = pts[i];
-      p.x += p.vx; p.y += p.vy;
+      var p=pts[i]; p.x+=p.vx; p.y+=p.vy;
       if(p.x<0||p.x>W) p.vx*=-1;
       if(p.y<0||p.y>H) p.vy*=-1;
-      // 鼠标吸引
-      var mdx = mouse.x-p.x, mdy = mouse.y-p.y, md = Math.hypot(mdx,mdy);
-      if(md < 160*DPR && md > 0.1){ p.x += mdx/md*0.6; p.y += mdy/md*0.6; }
-      ctx.beginPath();
-      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle = 'rgba(150,210,255,.75)';
-      ctx.fill();
-      for(var j=i+1;j<pts.length;j++){
-        var q = pts[j];
-        var dx=p.x-q.x, dy=p.y-q.y, d=Math.hypot(dx,dy);
-        if(d<LINK){
-          ctx.beginPath();
-          ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
-          ctx.strokeStyle = 'rgba(120,180,255,'+(0.18*(1-d/LINK))+')';
-          ctx.lineWidth = DPR;
-          ctx.stroke();
+      if(cfg.mouse){
+        var mdx=mouse.x-p.x, mdy=mouse.y-p.y, md=Math.hypot(mdx,mdy);
+        if(md<160*DPR && md>.1){ p.x+=mdx/md*.6; p.y+=mdy/md*.6; }
+      }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle='rgba('+clr+',.8)'; ctx.fill();
+      if(cfg.links){
+        for(var j=i+1;j<pts.length;j++){
+          var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d=Math.hypot(dx,dy);
+          if(d<LINK*DPR){
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+            ctx.strokeStyle='rgba('+clr+','+(0.18*(1-d/(LINK*DPR)))+')';
+            ctx.lineWidth=DPR; ctx.stroke();
+          }
         }
       }
     }
     requestAnimationFrame(frame);
   }
   resize(); frame();
+
+  /* 实验室控件 */
+  var dens=$('#density');
+  dens.addEventListener('input',function(){ cfg.density=+dens.value; build(); });
+  function bindSwitch(id,key){
+    var el=$(id);
+    el.addEventListener('click',function(){
+      el.classList.toggle('on');
+      cfg[key]=el.classList.contains('on');
+    });
+  }
+  bindSwitch('#sw-link','links');
+  bindSwitch('#sw-mouse','mouse');
+
+  /* 渐变生成器 */
+  var gbox=$('#gradbox'), gcode=$('#gradcode');
+  function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+  function gen(){
+    var h1=rnd(0,360), h2=(h1+rnd(60,180))%360, a=rnd(60,90), deg=rnd(0,360);
+    var css='linear-gradient('+deg+'deg, hsl('+h1+' '+a+'% 55%), hsl('+h2+' '+a+'% 60%))';
+    gbox.style.background=css;
+    gcode.textContent='background: '+css+';';
+  }
+  $('#gen').addEventListener('click',gen);
+  $('#copy').addEventListener('click',function(){
+    var btn=this, old=btn.textContent, t=gcode.textContent;
+    var done=function(){ btn.textContent='已复制 ✓'; setTimeout(function(){ btn.textContent=old; },1200); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done,done);
+    } else {
+      var ta=document.createElement('textarea'); ta.value=t;
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(err){}
+      document.body.removeChild(ta); done();
+    }
+  });
+  gen();
 })();
 </script>
 </body>
