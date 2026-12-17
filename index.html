@@ -170,6 +170,12 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   cursor:pointer;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(10px);font-size:18px}
 .totop.show{opacity:1;pointer-events:auto}
 .totop:hover{transform:translateY(-3px)}
+.sync{font-size:11.5px;color:var(--muted);border:1px solid var(--border);background:var(--card);
+  padding:5px 10px;border-radius:999px;white-space:nowrap;transition:.25s}
+.sync.ok{color:var(--ok);border-color:rgba(56,249,160,.35);background:rgba(56,249,160,.08)}
+.sync.err{color:var(--danger);border-color:rgba(255,92,122,.35);background:rgba(255,92,122,.08)}
+.sync.busy{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+@media(max-width:640px){.sync span{display:none}}
 @media(prefers-reduced-motion:reduce){.blob,.dot{animation:none}}
 </style>
 </head>
@@ -184,6 +190,7 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
       <a href="#links">导航</a>
       <a href="#records">记录</a>
     </div>
+    <div class="sync" id="syncState" title="云端同步状态">☁️ <span>连接中…</span></div>
     <div class="iconbtn" id="theme" title="切换主题">🌙</div>
   </div>
 </nav>
@@ -299,7 +306,11 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   var $=function(s,el){ return (el||document).querySelector(s); };
   var $$=function(s,el){ return [].slice.call((el||document).querySelectorAll(s)); };
   var root=document.documentElement;
-  var LS_LINKS='c1215-study-links-v1', LS_RECS='c1215-study-records-v1';
+  var LS_LINKS='c1215-study-links-v1', LS_RECS='c1215-study-records-v1', LS_TS='c1215-study-updated-at';
+  var SUPABASE_URL='https://ngtjoeffbzylwthmqkvi.supabase.co';
+  var SUPABASE_KEY='sb_publishable_3cSuDwr2ns1k_TURYRqxyw_l7QG4ZuW';
+  var ROW_ID='default';
+  var localTs=0;
 
   function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -336,12 +347,78 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     if(!Array.isArray(links)) links=JSON.parse(JSON.stringify(SEED_LINKS));
     try{ recs=JSON.parse(localStorage.getItem(LS_RECS)); }catch(e){}
     if(!Array.isArray(recs)) recs=JSON.parse(JSON.stringify(SEED_RECS));
+    localTs=+(localStorage.getItem(LS_TS)||0);
   }
   function save(){
+    localTs=Date.now();
     try{
       localStorage.setItem(LS_LINKS,JSON.stringify(links));
       localStorage.setItem(LS_RECS,JSON.stringify(recs));
+      localStorage.setItem(LS_TS,String(localTs));
     }catch(e){ toast('保存失败：localStorage 不可用'); }
+    schedulePush();
+  }
+
+  /* 云端同步（Supabase） */
+  var syncEl=$('#syncState'), pushTimer=null;
+  function setSync(state,text){
+    syncEl.className='sync'+(state?' '+state:'');
+    syncEl.textContent=text;
+    syncEl.title='云端同步状态：'+text;
+  }
+  function apiHeaders(extra){
+    var h={ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json' };
+    if(extra) for(var k in extra) h[k]=extra[k];
+    return h;
+  }
+  function cloudGet(){
+    return fetch(SUPABASE_URL+'/rest/v1/study_state?id=eq.'+ROW_ID+'&select=links,records,updated_at',{headers:apiHeaders()})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+  }
+  function cloudPut(){
+    return fetch(SUPABASE_URL+'/rest/v1/study_state?on_conflict=id',{
+      method:'POST',
+      headers:apiHeaders({'Prefer':'resolution=merge-duplicates,return=minimal'}),
+      body:JSON.stringify({id:ROW_ID,links:links,records:recs,updated_at:new Date().toISOString()})
+    }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); });
+  }
+  function schedulePush(){
+    setSync('busy','☁️ 同步中…');
+    clearTimeout(pushTimer);
+    pushTimer=setTimeout(function(){
+      cloudPut().then(function(){ setSync('ok','☁️ 已同步'); })
+        .catch(function(){ setSync('err','⚠️ 仅本地'); });
+    },600);
+  }
+  function applyCloudRow(cLinks,cRecs,cTs){
+    links=cLinks; recs=cRecs; localTs=cTs||Date.now();
+    try{
+      localStorage.setItem(LS_LINKS,JSON.stringify(links));
+      localStorage.setItem(LS_RECS,JSON.stringify(recs));
+      localStorage.setItem(LS_TS,String(localTs));
+    }catch(e){}
+    renderAll();
+  }
+  function pullCloud(first){
+    setSync('busy','☁️ 连接中…');
+    return cloudGet().then(function(rows){
+      var row=rows&&rows[0];
+      if(!row){ return cloudPut().then(function(){ setSync('ok','☁️ 已同步'); }); }
+      var cLinks=Array.isArray(row.links)?row.links:[];
+      var cRecs=Array.isArray(row.records)?row.records:[];
+      var cTs=row.updated_at?Date.parse(row.updated_at):0;
+      if(cLinks.length===0 && cRecs.length===0){
+        return cloudPut().then(function(){ setSync('ok','☁️ 已同步'); });
+      }
+      if(localTs===0 || cTs>localTs){
+        applyCloudRow(cLinks,cRecs,cTs);
+        setSync('ok','☁️ 已同步');
+      } else if(localTs>cTs){
+        return cloudPut().then(function(){ setSync('ok','☁️ 已同步'); });
+      } else {
+        setSync('ok','☁️ 已同步');
+      }
+    }).catch(function(){ setSync('err','⚠️ 仅本地'); });
   }
 
   var toastEl=$('#toast'), toastTimer;
@@ -701,6 +778,17 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   $('#addRec').addEventListener('click',function(){ openRecModal(null); });
 
   load(); renderAll();
+  pullCloud(true);
+  var lastPull=0;
+  function refreshCloud(){
+    if(document.hidden) return;
+    var now=Date.now();
+    if(now-lastPull<5000) return;
+    lastPull=now;
+    pullCloud(false);
+  }
+  window.addEventListener('focus',refreshCloud);
+  document.addEventListener('visibilitychange',refreshCloud);
 })();
 </script>
 </body>

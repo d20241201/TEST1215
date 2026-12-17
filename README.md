@@ -23,7 +23,8 @@
 | `CNAME` | GitHub Pages 自定义域名：`cloud1215.abrdns.com` |
 
 > 本地预览：双击 `index.html`，或 `python3 -m http.server 8080` 后访问 <http://localhost:8080>
-> 数据迁移：页面底部「导出 / 导入 JSON」，换浏览器或设备时使用。
+> 数据迁移：已接入 Supabase 云端同步，多设备自动同步；也可用页面底部「导出 / 导入 JSON」手动备份。
+> 云端表为 `public.study_state`（单行 `id = 'default'`，`links`/`records` 为 jsonb）；前端使用 publishable key。
 
 ## 部署到 GitHub Pages
 
