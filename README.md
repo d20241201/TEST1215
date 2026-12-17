@@ -1,20 +1,32 @@
 # TEST1215
 
-# cloud1215 Demo
+# 我的学习导航 · 记录
 
-一个纯前端单页演示（零依赖、单文件），用于验证 **GitHub Pages + Cloudflare 自定义域名** 链路是否打通。
-目标访问地址：<https://cloud1215.abrdns.com>
+个人学习导航与学习记录网站（纯前端、零依赖、单文件）。
+在线地址：<https://cloud1215.abrdns.com>
+
+## 功能
+
+| 模块 | 说明 |
+| --- | --- |
+| 学习导航 | 收藏学习站点，支持新增 / 编辑 / 删除、收藏置顶、分类筛选、关键词搜索、访问次数统计 |
+| 学习记录 | 记录学习标题、日期、标签、笔记，支持「进行中 / 已完成」切换、搜索与状态筛选 |
+| 总览 | 分类数、链接数、记录数、已完成数与完成进度条 |
+| 数据 | 数据存浏览器 `localStorage`；支持导出 / 导入 JSON、恢复默认示例数据 |
+| 其他 | 深浅主题切换（记住偏好）、Canvas 粒子背景、响应式布局、Escape/点击遮罩关闭弹窗 |
 
 ## 文件
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 演示页面全部内容（HTML/CSS/JS 单文件，无外部依赖）：粒子网络背景、深浅主题、打字机标题、滚动动画、实时信息面板、交互实验室（粒子参数 + 渐变生成器） |
-| `CNAME` | GitHub Pages 自定义域名，内容为 `cloud1215.abrdns.com` |
+| `index.html` | 全部页面逻辑与样式（HTML/CSS/JS 单文件，无外部依赖） |
+| `CNAME` | GitHub Pages 自定义域名：`cloud1215.abrdns.com` |
 
 > 本地预览：双击 `index.html`，或 `python3 -m http.server 8080` 后访问 <http://localhost:8080>
+> 数据迁移：页面底部「导出 / 导入 JSON」，换浏览器或设备时使用。
 
 ## 部署到 GitHub Pages
+
 
 1. 在 GitHub 新建一个**公开**仓库，例如 `cloud1215-demo`（私有仓库用 Pages 需要付费）。
 2. 把本目录推上去：
@@ -38,19 +50,19 @@
    （仓库根目录已有 `CNAME` 文件，通常会自动带出来）。
 6. 勾选 **Enforce HTTPS**（DNS 生效后才能勾上）。
 
-## Cloudflare DNS 配置
+## Cloudflare DNS 配置（已配置）
 
-你已经创建了 `cloud1215`，在 Cloudflare 的 DNS 里加一条记录：
+页面实际挂载在子域 `cloud1215.abrdns.com`，Cloudflare 里用 4 条 A 记录指向 GitHub Pages：
 
-| 类型 | 名称 | 内容 | 代理状态 |
-| --- | --- | --- | --- |
-| CNAME | `cloud1215` | `<你的用户名>.github.io` | 建议先 **DNS only（灰云）** |
+| 类型 | 名称 | 内容 |
+| --- | --- | --- |
+| A | `cloud1215` | `185.199.108.153` |
+| A | `cloud1215` | `185.199.109.153` |
+| A | `cloud1215` | `185.199.110.153` |
+| A | `cloud1215` | `185.199.111.153` |
 
-- **灰云（DNS only）**：GitHub 自己签发证书，最省事，先验证通。
-- **橙云（Proxied）**：Cloudflare 走代理，需把 SSL/TLS 模式设为 **Full (strict)**，
-  否则容易 `重定向次数过多` 或 `526`。
-
-> 注意：用 `CNAME` 指向 `xxx.github.io` 时，不要同时再指向 `username.github.io/仓库名`，只填主机名。
+- 建议先用 **DNS only（灰云）**；若改橙云代理，SSL/TLS 模式必须为 **Full (strict)**。
+- 根域（`@`）不能用 CNAME，只能用 A / AAAA 记录。
 
 ## 验证
 
