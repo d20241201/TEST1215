@@ -282,6 +282,7 @@ footer a{color:var(--accent)}
     <div class="rec-summary" data-rec-summary="book"></div>
   </div>
   <div class="chips" data-rec-chips="book"></div>
+  <div class="chips" data-rec-years="book"></div>
   <div class="grid" data-rec-grid="book"></div>
 </section>
 
@@ -299,6 +300,7 @@ footer a{color:var(--accent)}
     <div class="rec-summary" data-rec-summary="movie"></div>
   </div>
   <div class="chips" data-rec-chips="movie"></div>
+  <div class="chips" data-rec-years="movie"></div>
   <div class="grid" data-rec-grid="movie"></div>
 </section>
 
@@ -736,8 +738,8 @@ footer a{color:var(--accent)}
     fun:{cat:'all',q:'',fav:false}
   };
   var recState={
-    book:{q:'',status:'all'},
-    movie:{q:'',status:'all'}
+    book:{q:'',status:'all',year:'all'},
+    movie:{q:'',status:'all',year:'all'}
   };
 
   function renderStats(){
@@ -838,9 +840,25 @@ footer a{color:var(--accent)}
     });
     chips.innerHTML=ch;
 
+    var yc={};
+    all.forEach(function(r){
+      var y=(r.date||'').slice(0,4);
+      if(/^\d{4}$/.test(y)) yc[y]=(yc[y]||0)+1;
+    });
+    var ylist=Object.keys(yc).sort(function(a,b){ return b.localeCompare(a); });
+    if(st.year!=='all' && yc[st.year]==null) st.year='all';
+    var yel=document.querySelector('[data-rec-years="'+kind+'"]');
+    var yh='<div class="chip'+(st.year==='all'?' on':'')+'" data-year="all">全部年份 ('+all.length+')</div>';
+    ylist.forEach(function(y){
+      yh+='<div class="chip'+(st.year===y?' on':'')+'" data-year="'+y+'">'+y+' ('+yc[y]+')</div>';
+    });
+    yel.innerHTML=yh;
+    yel.style.display=ylist.length?'':'none';
+
     var q=st.q.trim().toLowerCase();
     var list=all.filter(function(r){
       if(st.status!=='all' && r.status!==st.status) return false;
+      if(st.year!=='all' && (r.date||'').slice(0,4)!==st.year) return false;
       if(q){
         var hay=(r.title+' '+(r.creator||'')+' '+(r.note||'')+' '+(r.tags||[]).join(' ')).toLowerCase();
         if(hay.indexOf(q)<0) return false;
@@ -927,6 +945,12 @@ footer a{color:var(--accent)}
     chipsEl.addEventListener('click',function(e){
       var chip=e.target.closest('.chip'); if(!chip) return;
       recState[kind].status=chip.getAttribute('data-status');
+      renderRecords(kind);
+    });
+    var yearsEl=document.querySelector('[data-rec-years="'+kind+'"]');
+    yearsEl.addEventListener('click',function(e){
+      var chip=e.target.closest('.chip'); if(!chip) return;
+      recState[kind].year=chip.getAttribute('data-year');
       renderRecords(kind);
     });
     var gridEl=document.querySelector('[data-rec-grid="'+kind+'"]');
