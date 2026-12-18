@@ -156,8 +156,10 @@ html[data-theme="light"] .tag{color:#5346c9}
 .overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
   background:rgba(3,6,16,.74)}
 .overlay.show{display:flex}
+body.modal-open .blob{animation-play-state:paused}
+body.modal-open #net{visibility:hidden}
 .modal{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--border);
-  border-radius:20px;padding:24px;box-shadow:var(--shadow);animation:pop .25s ease}
+  border-radius:20px;padding:24px;box-shadow:0 14px 36px rgba(0,0,0,.45);animation:pop .25s ease;contain:layout style}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .modal h3{font-size:17px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
 .modal .x{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1}
@@ -712,12 +714,22 @@ footer a{color:var(--accent)}
   window.addEventListener('mousemove',function(e){ mouse.x=e.clientX*DPR; mouse.y=e.clientY*DPR; });
   window.addEventListener('mouseleave',function(){ mouse.x=mouse.y=-9999; });
   resize();
-  var lastT=0;
+  var lastT=0, bgRaf=0, bgRunning=false;
   function drawBg(ts){
-    requestAnimationFrame(drawBg);
-    if(document.hidden || bgPaused) return;
-    if(ts-lastT<33) return;
-    lastT=ts;
+    if(document.hidden || bgPaused || reduceMotion){ bgRunning=false; bgRaf=0; return; }
+    if(ts-lastT>=33){ lastT=ts; renderBg(); }
+    bgRaf=requestAnimationFrame(drawBg);
+  }
+  function startBg(){
+    if(reduceMotion || bgPaused || bgRunning || document.hidden) return;
+    bgRunning=true;
+    bgRaf=requestAnimationFrame(drawBg);
+  }
+  function stopBg(){
+    if(bgRaf) cancelAnimationFrame(bgRaf);
+    bgRaf=0; bgRunning=false;
+  }
+  function renderBg(){
     ctx.clearRect(0,0,W,H);
     var clr=ptColor, link2=LINKPX*LINKPX, attr2=ATTRPX*ATTRPX;
     for(var i=0;i<pts.length;i++){
@@ -741,7 +753,10 @@ footer a{color:var(--accent)}
       }
     }
   }
-  if(reduceMotion){ c.style.display='none'; } else { requestAnimationFrame(drawBg); }
+  if(reduceMotion){ c.style.display='none'; } else { startBg(); }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) stopBg(); else startBg();
+  });
 
   /* 状态与渲染 */
   var navState={
@@ -990,8 +1005,18 @@ footer a{color:var(--accent)}
   });
 
   /* 弹窗 */
-  function openOverlay(el){ el.classList.add('show'); bgPaused=true; }
-  function closeOverlay(el){ el.classList.remove('show'); bgPaused=$$('.overlay.show').length>0; }
+  function openOverlay(el){
+    el.classList.add('show');
+    document.body.classList.add('modal-open');
+    bgPaused=true; stopBg();
+  }
+  function closeOverlay(el){
+    el.classList.remove('show');
+    if(!$$('.overlay.show').length){
+      document.body.classList.remove('modal-open');
+      bgPaused=false; startBg();
+    }
+  }
   $$('.overlay').forEach(function(ov){
     ov.addEventListener('click',function(e){ if(e.target===ov) closeOverlay(ov); });
   });
