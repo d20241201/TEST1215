@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的学习导航 · 记录</title>
-<meta name="description" content="个人学习导航与学习记录 — GitHub Pages">
+<title>我的学习导航 · 阅读观影记录</title>
+<meta name="description" content="个人导航站：计算机学习、经济学学习、娱乐导航，阅读记录与观影记录">
 <style>
 :root{
   --bg:#070a16; --bg2:#0e1430;
@@ -13,7 +13,7 @@
   --card2:rgba(255,255,255,.09);
   --border:rgba(255,255,255,.12);
   --accent:#38f9d7; --accent2:#7b6cff;
-  --warn:#ffb454; --danger:#ff5c7a; --ok:#38f9a0;
+  --warn:#ffb454; --danger:#ff5c7a; --ok:#38f9a0; --blue:#7fb2ff;
   --shadow:0 24px 70px rgba(0,0,0,.5);
   --navbg:rgba(7,10,22,.72);
   --input:rgba(0,0,0,.28);
@@ -26,7 +26,7 @@ html[data-theme="light"]{
   --card2:rgba(255,255,255,.96);
   --border:rgba(10,20,60,.12);
   --shadow:0 18px 50px rgba(30,50,120,.15);
-  --navbg:rgba(238,241,251,.78);
+  --navbg:rgba(238,241,251,.8);
   --input:rgba(10,20,60,.05);
   --pt:90,120,200;
 }
@@ -40,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{width:min(1120px,92vw);margin:0 auto}
 .bgfx{position:fixed;inset:0;z-index:-2;overflow:hidden;
   background:radial-gradient(1200px 800px at 18% 6%,var(--bg2) 0%,var(--bg) 60%)}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;mix-blend-mode:screen}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;mix-blend-mode:screen}
 .blob.a{width:520px;height:520px;background:var(--accent2);top:-140px;left:-120px;animation:f1 18s ease-in-out infinite}
 .blob.b{width:460px;height:460px;background:#00c2ff;bottom:-160px;right:-100px;animation:f2 22s ease-in-out infinite}
 .blob.c{width:340px;height:340px;background:var(--accent);top:45%;left:58%;animation:f3 26s ease-in-out infinite}
@@ -48,134 +48,141 @@ html[data-theme="light"] .blob{opacity:.3;mix-blend-mode:normal}
 @keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.15)}}
 @keyframes f2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-90px,-50px) scale(1.1)}}
 @keyframes f3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,80px) scale(.9)}}
-#net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.65}
+#net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   background:var(--navbg);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.scrolled{border-bottom-color:var(--border)}
-.nav-in{display:flex;align-items:center;gap:14px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.nav-in{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
 .logo{width:26px;height:26px;border-radius:8px;flex:none;
   background:conic-gradient(from 210deg,var(--accent),var(--accent2),#00c2ff,var(--accent));
   box-shadow:0 0 16px rgba(56,249,215,.4)}
 .brand small{color:var(--muted);font-weight:500;font-size:12px}
-.nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{padding:8px 12px;border-radius:9px;color:var(--muted);font-size:14px;transition:.2s;white-space:nowrap}
+.nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{padding:8px 10px;border-radius:9px;color:var(--muted);font-size:13.5px;transition:.2s;white-space:nowrap}
 .nav-links a:hover{color:var(--fg);background:var(--card)}
 .nav-links a.active{color:var(--fg);background:var(--card2)}
 .iconbtn{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;cursor:pointer;
   border:1px solid var(--border);background:var(--card);color:var(--fg);font-size:16px;transition:.2s}
 .iconbtn:hover{background:var(--card2);transform:translateY(-1px)}
-@media(max-width:760px){.nav-links a{padding:7px 8px;font-size:13px}.brand small{display:none}}
-@media(max-width:480px){.brand span.name{display:none}}
-section{padding:76px 0;position:relative}
-section:first-of-type{padding-top:120px}
-.eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-h2.title{font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
-.lead{color:var(--muted);max-width:660px;font-size:14.5px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.hero{padding-top:118px;padding-bottom:20px;text-align:center}
-.hero h1{font-size:clamp(32px,6.4vw,58px);line-height:1.1;font-weight:850;letter-spacing:-1px;margin-bottom:12px;
+.sync{font-size:11.5px;color:var(--muted);border:1px solid var(--border);background:var(--card);
+  padding:5px 10px;border-radius:999px;white-space:nowrap;transition:.25s;flex:none}
+.sync.ok{color:var(--ok);border-color:rgba(56,249,160,.35);background:rgba(56,249,160,.08)}
+.sync.err{color:var(--danger);border-color:rgba(255,92,122,.35);background:rgba(255,92,122,.08)}
+.sync.busy{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+@media(max-width:900px){.brand small{display:none}.sync{display:none}}
+@media(max-width:520px){.brand span.name{display:none}}
+section{padding:70px 0;position:relative}
+#home{padding-top:118px;padding-bottom:16px;text-align:center}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+h2.title{font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+h2.title .ic{font-size:.95em;margin-right:4px}
+.lead{color:var(--muted);max-width:680px;font-size:14px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.hero h1{font-size:clamp(32px,6.2vw,56px);line-height:1.1;font-weight:850;letter-spacing:-1px;margin-bottom:12px;
   background:linear-gradient(100deg,var(--fg) 8%,var(--accent) 48%,var(--accent2) 94%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent);
   border:1px solid rgba(56,249,215,.35);background:rgba(56,249,215,.08);
-  padding:6px 14px;border-radius:999px;margin-bottom:20px}
+  padding:6px 14px;border-radius:999px;margin-bottom:18px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
-.hero .sub{color:var(--muted);font-size:clamp(14px,2.4vw,17px)}
-.infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:32px;text-align:left}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
-.stat .k{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.stat .v{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums}
+.hero .sub{color:var(--muted);font-size:clamp(14px,2.2vw,16.5px);min-height:1.7em}
+.infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:30px;text-align:left}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.stat .k{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.stat .v{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:650;cursor:pointer;
-  border-radius:12px;padding:11px 20px;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+  border-radius:12px;padding:10px 18px;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
 .btn:active{transform:translateY(1px) scale(.99)}
-.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:10px}
 .btn.primary{color:#04121a;background:linear-gradient(100deg,var(--accent),#5ff2c2);box-shadow:0 8px 22px rgba(56,249,215,.24)}
 .btn.primary:hover{box-shadow:0 12px 30px rgba(56,249,215,.38)}
 .btn.ghost{color:var(--fg);background:var(--card);border-color:var(--border)}
 .btn.ghost:hover{background:var(--card2)}
 .btn.danger{color:#fff;background:rgba(255,92,122,.18);border-color:rgba(255,92,122,.4)}
 .btn.danger:hover{background:rgba(255,92,122,.3)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .search{flex:1;min-width:200px;position:relative}
-.search input{width:100%;padding:11px 14px 11px 38px;border-radius:12px;border:1px solid var(--border);
+.search input{width:100%;padding:10px 14px 10px 36px;border-radius:12px;border:1px solid var(--border);
   background:var(--input);outline:none;transition:border-color .2s}
 .search input:focus{border-color:var(--accent)}
-.search::before{content:"🔍";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.chip{padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);
-  color:var(--muted);font-size:13px;cursor:pointer;transition:.2s;user-select:none}
+.search::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.7}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);
+  color:var(--muted);font-size:12.5px;cursor:pointer;transition:.2s;user-select:none}
 .chip:hover{color:var(--fg);background:var(--card2)}
 .chip.on{color:#04121a;background:linear-gradient(100deg,var(--accent),#5ff2c2);border-color:transparent;font-weight:650}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.link{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;
-  display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s,background .2s;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px}
+.link{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;
+  display:flex;flex-direction:column;gap:7px;transition:transform .2s,box-shadow .2s,background .2s}
 .link:hover{transform:translateY(-3px);box-shadow:var(--shadow);background:var(--card2)}
-.link .top{display:flex;align-items:flex-start;gap:8px}
-.link .fav{background:none;border:none;cursor:pointer;font-size:16px;line-height:1;padding:2px;color:var(--muted);transition:.2s}
+.link .top{display:flex;align-items:flex-start;gap:7px}
+.link .fav{background:none;border:none;cursor:pointer;font-size:16px;line-height:1.1;padding:1px;color:var(--muted);transition:.2s}
 .link .fav.on{color:var(--warn);transform:scale(1.1)}
-.link h3{font-size:15.5px;font-weight:700;word-break:break-word;flex:1}
-.link .host{font-size:12px;color:var(--muted);word-break:break-all}
-.link p{font-size:13px;color:var(--muted);flex:1}
-.link .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
-.tag{font-size:11.5px;padding:2px 8px;border-radius:6px;background:rgba(123,108,255,.14);color:#b7adff;border:1px solid rgba(123,108,255,.22)}
+.link h3{font-size:15px;font-weight:700;word-break:break-word;flex:1}
+.link .host{font-size:11.5px;color:var(--muted);word-break:break-all}
+.link p{font-size:12.5px;color:var(--muted);flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(123,108,255,.14);color:#b7adff;border:1px solid rgba(123,108,255,.22)}
 html[data-theme="light"] .tag{color:#5346c9}
-.cat{font-size:11.5px;padding:2px 8px;border-radius:6px;background:rgba(56,249,215,.12);color:var(--accent);border:1px solid rgba(56,249,215,.25)}
-.link .actions{display:flex;gap:6px;margin-top:6px}
-.mini{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;transition:.2s;color:var(--muted)}
+.cat{font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(56,249,215,.12);color:var(--accent);border:1px solid rgba(56,249,215,.25)}
+.actions{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.mini{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;transition:.2s;color:var(--muted)}
 .mini:hover{color:var(--fg);border-color:var(--accent)}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 16px;border:1px dashed var(--border);border-radius:16px;font-size:14px}
-.records{display:flex;flex-direction:column;gap:12px}
-.rec{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;
-  border-left:3px solid var(--accent2);transition:background .2s}
-.rec.done{border-left-color:var(--ok);opacity:.85}
-.rec .rhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.rec .rhead h3{font-size:15.5px;font-weight:700;flex:1;min-width:120px}
-.rec .date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.rec .note{font-size:13.5px;color:var(--muted);white-space:pre-wrap;word-break:break-word;margin:8px 0}
-.state{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);cursor:pointer;user-select:none;transition:.2s}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 16px;border:1px dashed var(--border);border-radius:16px;font-size:13.5px}
+.rec-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px 16px;
+  display:flex;flex-direction:column;gap:7px;border-top:3px solid var(--accent2);transition:background .2s,transform .2s,box-shadow .2s}
+.rec-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);background:var(--card2)}
+.rec-card.done{border-top-color:var(--ok)}
+.rec-card[data-kind="book"]{border-top-color:#f0b95b}
+.rec-card[data-kind="book"].done{border-top-color:var(--ok)}
+.rec-top{display:flex;align-items:flex-start;gap:8px}
+.rec-top h3{font-size:15.5px;font-weight:700;flex:1;word-break:break-word}
+.rec-card.done h3{color:var(--muted)}
+.rec-sub{font-size:12px;color:var(--muted)}
+.stars{display:inline-flex;gap:1px}
+.stars button{background:none;border:none;cursor:pointer;font-size:15px;line-height:1;padding:0 1px;color:#4a5478}
+.stars button.on{color:var(--warn)}
+.stars button:hover{transform:scale(1.15)}
+.state{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--border);cursor:pointer;user-select:none;transition:.2s;white-space:nowrap}
+.state.want{color:var(--blue);border-color:rgba(127,178,255,.4);background:rgba(127,178,255,.1)}
 .state.doing{color:var(--warn);border-color:rgba(255,180,84,.4);background:rgba(255,180,84,.1)}
 .state.done{color:var(--ok);border-color:rgba(56,249,160,.4);background:rgba(56,249,160,.1)}
-.rec.done h3{text-decoration:line-through;color:var(--muted)}
-.progressbar{height:8px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:14px}
-.progressbar>i{display:block;height:100%;width:0;border-radius:99px;
-  background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s cubic-bezier(.16,.84,.44,1)}
+.rec-note{font-size:13px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.rec-summary{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.rec-summary b{color:var(--fg)}
 .overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
   background:rgba(3,6,16,.6);backdrop-filter:blur(6px)}
 .overlay.show{display:flex}
 .modal{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--border);
-  border-radius:20px;padding:26px;box-shadow:var(--shadow);animation:pop .25s ease}
+  border-radius:20px;padding:24px;box-shadow:var(--shadow);animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.modal h3{font-size:18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+.modal h3{font-size:17px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
 .modal .x{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1}
 .modal .x:hover{color:var(--fg)}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);
   background:var(--input);outline:none;transition:border-color .2s}
-.field textarea{resize:vertical;min-height:84px;line-height:1.6}
+.field textarea{resize:vertical;min-height:78px;line-height:1.6}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
-.modal .mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal .mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:200;
   background:var(--card2);border:1px solid var(--border);color:var(--fg);padding:10px 18px;border-radius:999px;
   font-size:13.5px;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(12px);box-shadow:var(--shadow);white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-footer{padding:40px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+footer{padding:38px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
 footer a{color:var(--accent)}
-footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.fbtns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .totop{position:fixed;right:22px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;
   display:grid;place-items:center;background:var(--card2);border:1px solid var(--border);color:var(--fg);
   cursor:pointer;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(10px);font-size:18px}
 .totop.show{opacity:1;pointer-events:auto}
 .totop:hover{transform:translateY(-3px)}
-.sync{font-size:11.5px;color:var(--muted);border:1px solid var(--border);background:var(--card);
-  padding:5px 10px;border-radius:999px;white-space:nowrap;transition:.25s}
-.sync.ok{color:var(--ok);border-color:rgba(56,249,160,.35);background:rgba(56,249,160,.08)}
-.sync.err{color:var(--danger);border-color:rgba(255,92,122,.35);background:rgba(255,92,122,.08)}
-.sync.busy{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
-@media(max-width:640px){.sync span{display:none}}
 @media(prefers-reduced-motion:reduce){.blob,.dot{animation:none}}
 </style>
 </head>
@@ -184,77 +191,128 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
 <canvas id="net"></canvas>
 <nav id="nav">
   <div class="wrap nav-in">
-    <div class="brand"><span class="logo"></span> <span class="name">学习导航</span> <small>/ notes</small></div>
+    <div class="brand"><span class="logo"></span> <span class="name">学习与生活</span></div>
     <div class="nav-links" id="navlinks">
       <a href="#home" class="active">首页</a>
-      <a href="#links">导航</a>
-      <a href="#records">记录</a>
+      <a href="#cs">计算机</a>
+      <a href="#econ">经济学</a>
+      <a href="#fun">娱乐</a>
+      <a href="#books">阅读</a>
+      <a href="#movies">观影</a>
     </div>
-    <div class="sync" id="syncState" title="云端同步状态">☁️ <span>连接中…</span></div>
+    <div class="sync" id="syncState" title="云端同步状态">☁️ 连接中…</div>
     <div class="iconbtn" id="theme" title="切换主题">🌙</div>
   </div>
 </nav>
 
 <header class="hero wrap" id="home">
-  <span class="badge"><span class="dot"></span> 学习导航 · 学习记录</span>
-  <h1>我的学习导航站</h1>
+  <span class="badge"><span class="dot"></span> 导航 · 阅读 · 观影</span>
+  <h1>我的学习与生活导航</h1>
   <p class="sub" id="typed"></p>
   <div class="infogrid">
-    <div class="stat"><div class="k">分类</div><div class="v" id="statCats">0</div></div>
     <div class="stat"><div class="k">导航链接</div><div class="v" id="statLinks">0</div></div>
-    <div class="stat"><div class="k">学习记录</div><div class="v" id="statRecords">0</div></div>
-    <div class="stat"><div class="k">已完成</div><div class="v" id="statDone">0</div></div>
+    <div class="stat"><div class="k">💻 计算机</div><div class="v" id="statCs">0</div></div>
+    <div class="stat"><div class="k">📈 经济学</div><div class="v" id="statEcon">0</div></div>
+    <div class="stat"><div class="k">🎮 娱乐</div><div class="v" id="statFun">0</div></div>
+    <div class="stat"><div class="k">📚 阅读</div><div class="v" id="statBooks">0</div></div>
+    <div class="stat"><div class="k">🎬 观影</div><div class="v" id="statMovies">0</div></div>
   </div>
-  <div class="progressbar" style="margin-top:18px"><i id="progress"></i></div>
 </header>
-
-<section id="links" class="wrap">
+<section id="cs" class="wrap" data-domain="cs">
   <div class="sec-head">
     <div>
-      <span class="eyebrow">Navigation</span>
-      <h2 class="title">学习导航</h2>
-      <p class="lead">收藏常用的学习站点与文档，支持搜索、分类筛选和收藏置顶。</p>
+      <span class="eyebrow">Computer Science</span>
+      <h2 class="title"><span class="ic">💻</span>计算机学习导航</h2>
+      <p class="lead">编程语言、前端后端、算法、系统网络、AI 与开发工具，按分类整理常用学习站点。</p>
     </div>
-    <button class="btn primary" id="addLink">＋ 添加链接</button>
+    <button class="btn primary" data-add-link="cs">＋ 添加链接</button>
   </div>
   <div class="toolbar">
-    <div class="search"><input id="linkSearch" type="search" placeholder="搜索标题、描述、分类或标签…"></div>
-    <div class="chip" id="favOnly">★ 只看收藏</div>
+    <div class="search"><input type="search" data-search="cs" placeholder="搜索计算机学习资源（标题 / 描述 / 标签…）"></div>
+    <div class="chip" data-fav="cs">★ 只看收藏</div>
   </div>
-  <div class="chips" id="catChips"></div>
-  <div class="grid" id="linkGrid"></div>
+  <div class="chips" data-chips="cs"></div>
+  <div class="grid" data-grid="cs"></div>
 </section>
 
-<section id="records" class="wrap">
+<section id="econ" class="wrap" data-domain="econ">
   <div class="sec-head">
     <div>
-      <span class="eyebrow">Records</span>
-      <h2 class="title">学习记录</h2>
-      <p class="lead">记录每次学习的内容、笔记与进度，点击状态标签可在「进行中 / 已完成」间切换。</p>
+      <span class="eyebrow">Economics</span>
+      <h2 class="title"><span class="ic">📈</span>经济学学习导航</h2>
+      <p class="lead">经济学原理、宏微观、金融投资、计量数据与商业管理，入门到进阶的课程与数据源。</p>
     </div>
-    <button class="btn primary" id="addRec">＋ 写记录</button>
+    <button class="btn primary" data-add-link="econ">＋ 添加链接</button>
   </div>
   <div class="toolbar">
-    <div class="search"><input id="recSearch" type="search" placeholder="搜索记录标题、笔记或标签…"></div>
+    <div class="search"><input type="search" data-search="econ" placeholder="搜索经济学学习资源（标题 / 描述 / 标签…）"></div>
+    <div class="chip" data-fav="econ">★ 只看收藏</div>
   </div>
-  <div class="chips" id="recFilters">
-    <div class="chip on" data-f="all">全部</div>
-    <div class="chip" data-f="doing">进行中</div>
-    <div class="chip" data-f="done">已完成</div>
+  <div class="chips" data-chips="econ"></div>
+  <div class="grid" data-grid="econ"></div>
+</section>
+
+<section id="fun" class="wrap" data-domain="fun">
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow">Entertainment</span>
+      <h2 class="title"><span class="ic">🎮</span>娱乐导航</h2>
+      <p class="lead">视频、影视、音乐、游戏、动漫、阅读与社区，休息时放松用的站点合集。</p>
+    </div>
+    <button class="btn primary" data-add-link="fun">＋ 添加链接</button>
   </div>
-  <div class="records" id="recList"></div>
+  <div class="toolbar">
+    <div class="search"><input type="search" data-search="fun" placeholder="搜索娱乐站点（标题 / 描述 / 标签…）"></div>
+    <div class="chip" data-fav="fun">★ 只看收藏</div>
+  </div>
+  <div class="chips" data-chips="fun"></div>
+  <div class="grid" data-grid="fun"></div>
+</section>
+<section id="books" class="wrap" data-reckind="book">
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow">Reading</span>
+      <h2 class="title"><span class="ic">📚</span>阅读记录</h2>
+      <p class="lead">记录想读、在读、已读的书，写下作者、评分与读书笔记。</p>
+    </div>
+    <button class="btn primary" data-add-rec="book">＋ 添加书籍</button>
+  </div>
+  <div class="toolbar">
+    <div class="search"><input type="search" data-rec-search="book" placeholder="搜索书名、作者、笔记或标签…"></div>
+    <div class="rec-summary" data-rec-summary="book"></div>
+  </div>
+  <div class="chips" data-rec-chips="book"></div>
+  <div class="grid" data-rec-grid="book"></div>
+</section>
+
+<section id="movies" class="wrap" data-reckind="movie">
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow">Movies &amp; Series</span>
+      <h2 class="title"><span class="ic">🎬</span>观影记录</h2>
+      <p class="lead">记录想看、在看、已看的电影与剧集，写下导演、评分与观后感。</p>
+    </div>
+    <button class="btn primary" data-add-rec="movie">＋ 添加影视</button>
+  </div>
+  <div class="toolbar">
+    <div class="search"><input type="search" data-rec-search="movie" placeholder="搜索片名、导演、笔记或标签…"></div>
+    <div class="rec-summary" data-rec-summary="movie"></div>
+  </div>
+  <div class="chips" data-rec-chips="movie"></div>
+  <div class="grid" data-rec-grid="movie"></div>
 </section>
 
 <footer id="data">
   <div class="wrap">
     <div class="fbtns">
-      <button class="btn ghost sm" id="exportBtn">⬇ 导出数据 (JSON)</button>
+      <button class="btn ghost sm" id="exportBtn">⬇ 导出数据</button>
       <button class="btn ghost sm" id="importBtn">⬆ 导入数据</button>
+      <button class="btn ghost sm" id="mergeBtn">✨ 补充推荐链接</button>
       <button class="btn danger sm" id="resetBtn">↺ 恢复默认数据</button>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
     </div>
-    <div>数据保存在当前浏览器 localStorage，换设备请用「导出 / 导入」迁移。</div>
-    <div style="margin-top:8px">学习导航 · 记于本地 &nbsp;|&nbsp; <a href="https://github.com/d20241201/TEST1215" target="_blank" rel="noopener">github.com/d20241201/TEST1215</a></div>
+    <div>数据云端同步（Supabase）+ 本地缓存；换设备登录同一网址自动同步，也可导出 / 导入 JSON 备份。</div>
+    <div style="margin-top:7px"><a href="https://github.com/d20241201/TEST1215" target="_blank" rel="noopener">github.com/d20241201/TEST1215</a></div>
   </div>
 </footer>
 
@@ -265,7 +323,16 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
       <input type="hidden" id="lf-id">
       <div class="field"><label>名称 *</label><input id="lf-title" required placeholder="例如：MDN Web Docs"></div>
       <div class="field"><label>链接 *</label><input id="lf-url" required type="url" placeholder="https://..."></div>
-      <div class="field"><label>分类</label><input id="lf-cat" list="catList" placeholder="例如：前端 / 后端 / 工具"></div>
+      <div class="row2">
+        <div class="field"><label>所属板块</label>
+          <select id="lf-domain">
+            <option value="cs">💻 计算机学习</option>
+            <option value="econ">📈 经济学学习</option>
+            <option value="fun">🎮 娱乐</option>
+          </select>
+        </div>
+        <div class="field"><label>分类</label><input id="lf-cat" list="catList" placeholder="例如：前端 / 金融/投资"></div>
+      </div>
       <div class="field"><label>标签（逗号分隔）</label><input id="lf-tags" placeholder="JS, 文档"></div>
       <div class="field"><label>描述</label><textarea id="lf-desc" placeholder="一句话说明这个站点用来做什么"></textarea></div>
       <div class="mbtns">
@@ -278,16 +345,38 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
 
 <div class="overlay" id="recOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h3><span id="recModalTitle">写学习记录</span><button class="x" data-close>×</button></h3>
+    <h3><span id="recModalTitle">添加记录</span><button class="x" data-close>×</button></h3>
     <form id="recForm">
       <input type="hidden" id="rf-id">
-      <div class="field"><label>标题 *</label><input id="rf-title" required placeholder="例如：学习 Flex 布局"></div>
-      <div class="field"><label>日期</label><input id="rf-date" type="date"></div>
-      <div class="field"><label>状态</label>
-        <select id="rf-status"><option value="doing">进行中</option><option value="done">已完成</option></select>
+      <div class="row2">
+        <div class="field"><label>类型</label>
+          <select id="rf-kind">
+            <option value="book">📚 书籍（阅读记录）</option>
+            <option value="movie">🎬 影视（观影记录）</option>
+          </select>
+        </div>
+        <div class="field"><label id="rf-dateLabel">日期</label><input id="rf-date" type="date"></div>
       </div>
-      <div class="field"><label>标签（逗号分隔）</label><input id="rf-tags" placeholder="CSS, 布局"></div>
-      <div class="field"><label>笔记</label><textarea id="rf-note" placeholder="学到了什么、踩了什么坑…"></textarea></div>
+      <div class="field"><label>标题 *</label><input id="rf-title" required placeholder="书名 / 片名"></div>
+      <div class="field"><label id="rf-creatorLabel">作者</label><input id="rf-creator" placeholder="作者 / 导演、主演"></div>
+      <div class="row2">
+        <div class="field"><label>状态</label>
+          <select id="rf-status"></select>
+        </div>
+        <div class="field"><label>评分</label>
+          <select id="rf-rating">
+            <option value="0">未评分</option>
+            <option value="1">★ 1 分</option>
+            <option value="2">★★ 2 分</option>
+            <option value="3">★★★ 3 分</option>
+            <option value="4">★★★★ 4 分</option>
+            <option value="5">★★★★★ 5 分</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>标签（逗号分隔）</label><input id="rf-tags" placeholder="科幻, 经典"></div>
+      <div class="field"><label>链接（可选）</label><input id="rf-link" placeholder="https://..."></div>
+      <div class="field"><label>笔记 / 短评</label><textarea id="rf-note" placeholder="印象最深的内容、感想或书摘…"></textarea></div>
       <div class="mbtns">
         <button type="button" class="btn ghost" data-close>取消</button>
         <button type="submit" class="btn primary">保存</button>
@@ -326,27 +415,146 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; }
   }
 
+  var DOMAINS={
+    cs:{label:'计算机学习',short:'计算机',emoji:'💻',
+      cats:['前端','后端','算法','AI/机器学习','系统与网络','数据库','运维/部署','开发工具']},
+    econ:{label:'经济学学习',short:'经济学',emoji:'📈',
+      cats:['入门/原理','微观经济学','宏观经济学','金融/投资','计量/数据','商业/管理','经济史/思想史','资讯/数据源']},
+    fun:{label:'娱乐',short:'娱乐',emoji:'🎮',
+      cats:['视频','影视','音乐','游戏','动漫','社区/阅读','体育','趣味']}
+  };
+  var STATUS={
+    book:{ want:'想读', doing:'在读', done:'已读' },
+    movie:{ want:'想看', doing:'在看', done:'已看' }
+  };
+  var STATUS_ORDER={ want:'doing', doing:'done', done:'want' };
+  var KIND_EMOJI={ book:'📚', movie:'🎬' };
+  var KIND_LABEL={ book:'阅读记录', movie:'观影记录' };
+
   var SEED_LINKS=[
-    {id:uid(),title:'MDN Web Docs',url:'https://developer.mozilla.org/zh-CN/',cat:'前端',tags:['文档','Web'],desc:'最权威的 Web 技术文档，HTML/CSS/JS 都能查。',fav:true,visits:0,created:Date.now()},
-    {id:uid(),title:'JavaScript.info',url:'https://zh.javascript.info/',cat:'前端',tags:['JS','教程'],desc:'现代 JavaScript 教程，从基础到进阶。',fav:false,visits:0,created:Date.now()},
-    {id:uid(),title:'Vue 3 官方文档',url:'https://cn.vuejs.org/',cat:'前端',tags:['Vue','框架'],desc:'Vue 3 中文文档与组合式 API 指南。',fav:false,visits:0,created:Date.now()},
-    {id:uid(),title:'GitHub',url:'https://github.com/',cat:'工具',tags:['代码','协作'],desc:'代码托管与开源项目社区。',fav:true,visits:0,created:Date.now()},
-    {id:uid(),title:'LeetCode 力扣',url:'https://leetcode.cn/',cat:'算法',tags:['刷题','面试'],desc:'算法与数据结构刷题平台。',fav:false,visits:0,created:Date.now()},
-    {id:uid(),title:'菜鸟教程',url:'https://www.runoob.com/',cat:'后端',tags:['入门','参考'],desc:'各语言入门教程速查。',fav:false,visits:0,created:Date.now()},
-    {id:uid(),title:'Can I use',url:'https://caniuse.com/',cat:'前端',tags:['兼容性','工具'],desc:'查询浏览器特性兼容性。',fav:false,visits:0,created:Date.now()},
-    {id:uid(),title:'Cloudflare Dashboard',url:'https://dash.cloudflare.com/',cat:'运维',tags:['DNS','部署'],desc:'域名解析与 CDN 管理后台。',fav:false,visits:0,created:Date.now()}
-  ];
+    ['cs','MDN Web Docs','https://developer.mozilla.org/zh-CN/','前端',['文档','Web'],'最权威的 Web 技术文档，HTML/CSS/JS 都能查。',1],
+    ['cs','JavaScript.info','https://zh.javascript.info/','前端',['JS','教程'],'现代 JavaScript 教程，从基础到进阶。',0],
+    ['cs','Vue 3 官方文档','https://cn.vuejs.org/','前端',['Vue','框架'],'Vue 3 中文文档与组合式 API 指南。',0],
+    ['cs','React 中文文档','https://zh-hans.react.dev/','前端',['React','框架'],'React 官方中文文档与学习教程。',0],
+    ['cs','LeetCode 力扣','https://leetcode.cn/','算法',['刷题','面试'],'算法与数据结构刷题平台。',0],
+    ['cs','代码随想录','https://programmercarl.com/','算法',['算法','刷题'],'系统化的算法刷题路线与题解。',1],
+    ['cs','菜鸟教程','https://www.runoob.com/','后端',['入门','参考'],'各语言入门教程速查。',0],
+    ['cs','CS 自学指南','https://csdiy.wiki/','系统与网络',['自学','课程'],'计算机科学自学路线与课程推荐。',1],
+    ['cs','小林 coding','https://xiaolincoding.com/','系统与网络',['计算机网络','操作系统'],'图解计算机网络、操作系统与 MySQL。',0],
+    ['cs','GitHub','https://github.com/','开发工具',['代码','开源'],'代码托管与开源项目社区。',1],
+    ['cs','阮一峰的网络日志','https://www.ruanyifeng.com/blog/','开发工具',['博客','教程'],'科技与编程相关的长期博客。',0],
+    ['cs','Can I use','https://caniuse.com/','前端',['兼容性','工具'],'查询浏览器特性兼容性。',0],
+    ['cs','Hugging Face','https://huggingface.co/','AI/机器学习',['模型','开源'],'AI 模型、数据集与开源社区。',0],
+    ['cs','动手学深度学习','https://zh.d2l.ai/','AI/机器学习',['深度学习','教材'],'李沐等开源的深度学习互动教材。',1],
+    ['cs','Cloudflare Dashboard','https://dash.cloudflare.com/','运维/部署',['DNS','CDN'],'域名解析与 CDN 管理后台。',0]
+  ].map(function(a){return {id:uid(),domain:a[0],title:a[1],url:a[2],cat:a[3],tags:a[4],desc:a[5],fav:!!a[6],visits:0,created:Date.now()};});
+  SEED_LINKS=SEED_LINKS.concat([
+    ['econ','MIT OpenCourseWare · Economics','https://ocw.mit.edu/search/?q=economics','入门/原理',['课程','公开课'],'MIT 公开的经济学课程与讲义。',0],
+    ['econ','Khan Academy · Economics','https://www.khanacademy.org/economics-finance-domain','入门/原理',['课程','入门'],'可汗学院经济学与金融基础课程。',0],
+    ['econ','OpenStax · Economics','https://openstax.org/subjects/business','入门/原理',['教材','免费'],'免费开源的经济学教材。',1],
+    ['econ','中国大学 MOOC','https://www.icourse163.org/','入门/原理',['课程','中文'],'国内高校经济金融类在线课程。',0],
+    ['econ','国家统计局','https://www.stats.gov.cn/','资讯/数据源',['数据','宏观'],'宏观经济与统计数据官方发布。',0],
+    ['econ','FRED 经济数据','https://fred.stlouisfed.org/','资讯/数据源',['数据','宏观'],'圣路易斯联储的全球经济时间序列数据库。',1],
+    ['econ','中国人民银行','http://www.pbc.gov.cn/','资讯/数据源',['央行','政策'],'货币政策、金融统计与公告。',0],
+    ['econ','Our World in Data','https://ourworldindata.org/','计量/数据',['数据','可视化'],'全球发展数据与可视化研究。',0],
+    ['econ','雪球','https://xueqiu.com/','金融/投资',['股票','社区'],'投资交流与行情社区。',0],
+    ['econ','东方财富网','https://www.eastmoney.com/','金融/投资',['行情','资讯'],'证券行情、财经资讯与数据。',0],
+    ['econ','巨潮资讯','http://www.cninfo.com.cn/','金融/投资',['公告','上市公司'],'上市公司公告与信息披露平台。',0],
+    ['econ','The Economist','https://www.economist.com/','商业/管理',['杂志','英文'],'经济学人：经济、商业与国际时事。',0],
+    ['econ','哈佛商业评论中文','https://www.hbrchina.org/','商业/管理',['管理','案例'],'商业管理与领导力文章。',0],
+    ['econ','Econlib','https://www.econlib.org/','经济史/思想史',['思想史','经典'],'经济学经典文章与思想资源。',0],
+    ['fun','哔哩哔哩 Bilibili','https://www.bilibili.com/','视频',['视频','学习'],'综合视频社区，学习与娱乐都有。',1],
+    ['fun','YouTube','https://www.youtube.com/','视频',['视频','英文'],'全球最大的视频平台。',0],
+    ['fun','豆瓣','https://www.douban.com/','社区/阅读',['书影音','评分'],'读书、电影、音乐的评分与社区。',1],
+    ['fun','豆瓣电影','https://movie.douban.com/','影视',['电影','评分'],'电影评分、影评与榜单。',0],
+    ['fun','网易云音乐','https://music.163.com/','音乐',['音乐','歌单'],'在线音乐与歌单社区。',0],
+    ['fun','Spotify','https://open.spotify.com/','音乐',['音乐','播客'],'流媒体音乐与播客平台。',0],
+    ['fun','Steam','https://store.steampowered.com/','游戏',['游戏','平台'],'PC 游戏商店与社区。',0],
+    ['fun','Bangumi 番组计划','https://bgm.tv/','动漫',['动漫','评分'],'动画、漫画、游戏评分与目录。',0],
+    ['fun','知乎','https://www.zhihu.com/','社区/阅读',['问答','社区'],'中文问答与内容社区。',0],
+    ['fun','虎扑','https://www.hupu.com/','体育',['体育','社区'],'体育资讯与社区。',0],
+    ['fun','少数派','https://sspai.com/','趣味',['效率','数码'],'数字生活与效率工具内容。',0],
+    ['fun','起点中文网','https://www.qidian.com/','社区/阅读',['小说','阅读'],'网络小说阅读平台。',0]
+  ].map(function(a){return {id:uid(),domain:a[0],title:a[1],url:a[2],cat:a[3],tags:a[4],desc:a[5],fav:!!a[6],visits:0,created:Date.now()};}));
   var SEED_RECS=[
-    {id:uid(),title:'部署第一个 GitHub Pages 站点',date:today(),status:'done',tags:['GitHub Pages','Cloudflare'],note:'记录：仓库开启 Pages，加 CNAME，Cloudflare 配置 A 记录指向 GitHub Pages 的 4 个 IP。',created:Date.now()},
-    {id:uid(),title:'学习 CSS 变量与主题切换',date:today(),status:'doing',tags:['CSS'],note:'用 :root 定义变量，data-theme 切换深浅色，偏好写入 localStorage。',created:Date.now()}
-  ];
+    ['book','深入理解计算机系统','Randal E. Bryant','done',5,'计算机,系统','经典中的经典，从程序员视角理解计算机系统。',''],
+    ['book','经济学原理','曼昆','doing',4,'经济学,入门','正在读微观部分，用生活案例讲原理很友好。',''],
+    ['book','活着','余华','done',5,'文学,小说','一口气读完，平静叙述里全是力量。',''],
+    ['movie','肖申克的救赎','弗兰克·德拉邦特','done',5,'电影,经典','关于希望与自由，值得反复看。',''],
+    ['movie','星际穿越','克里斯托弗·诺兰','done',5,'科幻,电影','父女线与相对论，视听和情感都很强。',''],
+    ['movie','三体','杨磊','doing',4,'科幻,剧集','正在追剧，还原度不错。','']
+  ].map(function(a){return {id:uid(),kind:a[0],title:a[1],creator:a[2],status:a[3],rating:a[4],
+    tags:parseTags(a[5]),note:a[6],link:a[7],date:today(),created:Date.now()};});
 
   var links, recs;
+  function normalizeLinks(arr){
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(function(l){ return l && typeof l==='object'; }).map(function(l){
+      var d=DOMAINS[l.domain]?l.domain:'cs';
+      return {
+        id:l.id||uid(), domain:d, title:l.title||'', url:l.url||'',
+        cat:l.cat||(DOMAINS[d].cats[0]||'未分类'),
+        tags:Array.isArray(l.tags)?l.tags:parseTags(l.tags),
+        desc:l.desc||'', fav:!!l.fav, visits:l.visits||0, created:l.created||Date.now()
+      };
+    }).filter(function(l){ return l.title && l.url; });
+  }
+  function normalizeRecs(arr){
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(function(r){ return r && typeof r==='object'; }).map(function(r){
+      var kind=(r.kind==='movie')?'movie':'book';
+      var st=(r.status==='want'||r.status==='doing'||r.status==='done')?r.status
+        :(r.status==='done'?'done':'doing');
+      return {
+        id:r.id||uid(), kind:kind, title:r.title||'', creator:r.creator||'',
+        status:st, rating:Math.max(0,Math.min(5,+r.rating||0)),
+        date:r.date||today(), tags:Array.isArray(r.tags)?r.tags:parseTags(r.tags),
+        note:r.note||'', link:r.link||'', created:r.created||Date.now()
+      };
+    }).filter(function(r){ return r.title; });
+  }
+
+  function isLegacyLinks(arr){
+    return Array.isArray(arr) && arr.some(function(l){ return l && l.title && !l.domain; });
+  }
+  function isLegacyRecs(arr){
+    return Array.isArray(arr) && arr.some(function(r){ return r && r.title && !r.kind; });
+  }
+  function mergeSeedLinks(){
+    var urls={}; links.forEach(function(l){ urls[l.url]=1; });
+    SEED_LINKS.forEach(function(s){
+      if(!urls[s.url]){
+        links.push(Object.assign({},s,{id:uid(),tags:(s.tags||[]).slice(),created:Date.now()}));
+        urls[s.url]=1;
+      }
+    });
+  }
+  function mergeSeedRecs(){
+    var keys={}; recs.forEach(function(r){ keys[r.kind+'|'+r.title]=1; });
+    SEED_RECS.forEach(function(s){
+      if(!keys[s.kind+'|'+s.title]){
+        recs.push(Object.assign({},s,{id:uid(),tags:(s.tags||[]).slice(),created:Date.now()}));
+        keys[s.kind+'|'+s.title]=1;
+      }
+    });
+  }
   function load(){
-    try{ links=JSON.parse(localStorage.getItem(LS_LINKS)); }catch(e){}
-    if(!Array.isArray(links)) links=JSON.parse(JSON.stringify(SEED_LINKS));
-    try{ recs=JSON.parse(localStorage.getItem(LS_RECS)); }catch(e){}
-    if(!Array.isArray(recs)) recs=JSON.parse(JSON.stringify(SEED_RECS));
+    var rawL=null, rawR=null;
+    try{ rawL=JSON.parse(localStorage.getItem(LS_LINKS)); }catch(e){}
+    try{ rawR=JSON.parse(localStorage.getItem(LS_RECS)); }catch(e){}
+    var legacyL=isLegacyLinks(rawL), legacyR=isLegacyRecs(rawR);
+    if(Array.isArray(rawL)){
+      links=normalizeLinks(rawL);
+      if(legacyL) mergeSeedLinks();
+    } else {
+      links=JSON.parse(JSON.stringify(SEED_LINKS));
+    }
+    if(Array.isArray(rawR)){
+      recs=normalizeRecs(legacyR ? rawR.filter(function(r){ return r && r.kind; }) : rawR);
+      if(legacyR) mergeSeedRecs();
+    } else {
+      recs=JSON.parse(JSON.stringify(SEED_RECS));
+    }
     localTs=+(localStorage.getItem(LS_TS)||0);
   }
   function save(){
@@ -391,19 +599,29 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     },600);
   }
   function applyCloudRow(cLinks,cRecs,cTs){
-    links=cLinks; recs=cRecs; localTs=cTs||Date.now();
+    var legacyL=isLegacyLinks(cLinks), legacyR=isLegacyRecs(cRecs);
+    links=normalizeLinks(cLinks);
+    if(legacyL) mergeSeedLinks();
+    if(legacyR){
+      recs=normalizeRecs(cRecs.filter(function(r){ return r && r.kind; }));
+      mergeSeedRecs();
+    } else {
+      recs=normalizeRecs(cRecs);
+    }
+    localTs=(legacyL||legacyR)?Date.now():(cTs||Date.now());
     try{
       localStorage.setItem(LS_LINKS,JSON.stringify(links));
       localStorage.setItem(LS_RECS,JSON.stringify(recs));
       localStorage.setItem(LS_TS,String(localTs));
     }catch(e){}
     renderAll();
+    if(legacyL||legacyR) schedulePush();
   }
-  function pullCloud(first){
+  function pullCloud(){
     setSync('busy','☁️ 连接中…');
     return cloudGet().then(function(rows){
       var row=rows&&rows[0];
-      if(!row){ return cloudPut().then(function(){ setSync('ok','☁️ 已同步'); }); }
+      if(!row) return cloudPut().then(function(){ setSync('ok','☁️ 已同步'); });
       var cLinks=Array.isArray(row.links)?row.links:[];
       var cRecs=Array.isArray(row.records)?row.records:[];
       var cTs=row.updated_at?Date.parse(row.updated_at):0;
@@ -443,7 +661,7 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   });
 
   /* 打字机 */
-  var lines=['收藏学习资源，随时一键直达。','记录每次学习，沉淀成自己的知识库。','数据存在本地浏览器，支持导出 / 导入备份。'];
+  var lines=['计算机学习、经济学学习、娱乐站点，分类收藏。','阅读记录、观影记录，写下评分与笔记。','数据云端同步，多设备自动更新。'];
   var tEl=$('#typed'), li=0, ci=0, del=false;
   (function tick(){
     var cur=lines[li];
@@ -457,9 +675,8 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     return setTimeout(tick,24);
   })();
 
-  /* 滚动：导航、回到顶部、链接高亮 */
-  var nav=$('#nav'), totop=$('#totop');
-  var navLinks=$$('#navlinks a');
+  /* 导航滚动 */
+  var nav=$('#nav'), totop=$('#totop'), navLinks=$$('#navlinks a');
   function onScroll(){
     var y=window.scrollY;
     nav.classList.toggle('scrolled', y>10);
@@ -480,7 +697,7 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   function resize(){
     W=c.width=innerWidth*DPR; H=c.height=innerHeight*DPR;
     c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
-    var count=Math.min(70,Math.round(innerWidth*innerHeight/22000));
+    var count=Math.min(60,Math.round(innerWidth*innerHeight/26000));
     pts=[];
     for(var i=0;i<count;i++) pts.push({x:Math.random()*W,y:Math.random()*H,
       vx:(Math.random()-.5)*.32*DPR,vy:(Math.random()-.5)*.32*DPR,r:(Math.random()*1.3+.5)*DPR});
@@ -513,37 +730,67 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   })();
 
   /* 状态与渲染 */
-  var currentCat='all', favOnly=false, linkQuery='', recQuery='', recFilter='all';
+  var navState={
+    cs:{cat:'all',q:'',fav:false},
+    econ:{cat:'all',q:'',fav:false},
+    fun:{cat:'all',q:'',fav:false}
+  };
+  var recState={
+    book:{q:'',status:'all'},
+    movie:{q:'',status:'all'}
+  };
 
   function renderStats(){
-    var cats={};
-    links.forEach(function(l){ cats[l.cat||'未分类']=1; });
-    var done=recs.filter(function(r){return r.status==='done';}).length;
-    $('#statCats').textContent=Object.keys(cats).length;
+    var byDomain={cs:0,econ:0,fun:0};
+    links.forEach(function(l){ if(byDomain[l.domain]!=null) byDomain[l.domain]++; });
+    var books=recs.filter(function(r){return r.kind==='book';});
+    var movies=recs.filter(function(r){return r.kind==='movie';});
     $('#statLinks').textContent=links.length;
-    $('#statRecords').textContent=recs.length;
-    $('#statDone').textContent=done;
-    $('#progress').style.width=(recs.length?Math.round(done/recs.length*100):0)+'%';
+    $('#statCs').textContent=byDomain.cs;
+    $('#statEcon').textContent=byDomain.econ;
+    $('#statFun').textContent=byDomain.fun;
+    $('#statBooks').textContent=books.length;
+    $('#statMovies').textContent=movies.length;
   }
 
-  function renderCats(){
+  function domainCats(domain){
     var counts={};
-    links.forEach(function(l){ var c=l.cat||'未分类'; counts[c]=(counts[c]||0)+1; });
-    var cats=Object.keys(counts).sort(function(a,b){ return a.localeCompare(b,'zh'); });
-    if(currentCat!=='all' && !counts[currentCat]) currentCat='all';
-    var html='<div class="chip'+(currentCat==='all'?' on':'')+'" data-cat="all">全部 ('+links.length+')</div>';
-    cats.forEach(function(c){
-      html+='<div class="chip'+(currentCat===c?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+' ('+counts[c]+')</div>';
+    links.forEach(function(l){ if(l.domain===domain) counts[l.cat||'未分类']=(counts[l.cat||'未分类']||0)+1; });
+    var order=DOMAINS[domain].cats;
+    var cats=Object.keys(counts).sort(function(a,b){
+      var ia=order.indexOf(a), ib=order.indexOf(b);
+      if(ia<0) ia=999; if(ib<0) ib=999;
+      if(ia!==ib) return ia-ib;
+      return a.localeCompare(b,'zh');
     });
-    $('#catChips').innerHTML=html;
-    $('#catList').innerHTML=cats.map(function(c){ return '<option value="'+esc(c)+'">'; }).join('');
+    return {counts:counts,cats:cats};
   }
 
-  function renderLinks(){
-    var q=linkQuery.trim().toLowerCase();
+  function updateCatList(domain){
+    var dc=domainCats(domain), order=DOMAINS[domain].cats, seen={}, out=[];
+    order.concat(dc.cats).forEach(function(c){ if(!seen[c]){ seen[c]=1; out.push(c); } });
+    $('#catList').innerHTML=out.map(function(c){ return '<option value="'+esc(c)+'">'; }).join('');
+  }
+
+  function renderDomain(domain){
+    var st=navState[domain];
+    var dc=domainCats(domain);
+    if(st.cat!=='all' && !dc.counts[st.cat]) st.cat='all';
+    var el=document.querySelector('[data-chips="'+domain+'"]');
+    var total=links.filter(function(l){return l.domain===domain;}).length;
+    var html='<div class="chip'+(st.cat==='all'?' on':'')+'" data-cat="all">全部 ('+total+')</div>';
+    dc.cats.forEach(function(c){
+      html+='<div class="chip'+(st.cat===c?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+' ('+dc.counts[c]+')</div>';
+    });
+    el.innerHTML=html;
+    renderDomainGrid(domain);
+  }
+  function renderDomainGrid(domain){
+    var st=navState[domain], q=st.q.trim().toLowerCase();
     var list=links.filter(function(l){
-      if(currentCat!=='all' && (l.cat||'未分类')!==currentCat) return false;
-      if(favOnly && !l.fav) return false;
+      if(l.domain!==domain) return false;
+      if(st.cat!=='all' && (l.cat||'未分类')!==st.cat) return false;
+      if(st.fav && !l.fav) return false;
       if(q){
         var hay=(l.title+' '+(l.desc||'')+' '+(l.cat||'')+' '+(l.tags||[]).join(' ')).toLowerCase();
         if(hay.indexOf(q)<0) return false;
@@ -552,14 +799,14 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     }).sort(function(a,b){
       return (b.fav?1:0)-(a.fav?1:0) || (b.visits||0)-(a.visits||0) || (b.created||0)-(a.created||0);
     });
-    var g=$('#linkGrid');
+    var g=document.querySelector('[data-grid="'+domain+'"]');
     if(!list.length){
-      g.innerHTML='<div class="empty">还没有匹配的链接，点右上角「＋ 添加链接」开始收藏吧。</div>';
+      g.innerHTML='<div class="empty">这个分类下还没有链接，点右上角「＋ 添加链接」收藏一个吧。</div>';
       return;
     }
     g.innerHTML=list.map(function(l){
       var tags=(l.tags||[]).map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join('');
-      return '<article class="link" data-id="'+l.id+'">'
+      return '<article class="link" data-id="'+l.id+'" data-domain="'+l.domain+'">'
         +'<div class="top"><button class="fav'+(l.fav?' on':'')+'" data-act="fav" title="收藏">'+(l.fav?'★':'☆')+'</button>'
         +'<h3><a href="'+esc(l.url)+'" target="_blank" rel="noopener" data-act="open">'+esc(l.title)+'</a></h3></div>'
         +'<div class="host">'+esc(hostOf(l.url))+'</div>'
@@ -574,41 +821,28 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     }).join('');
   }
 
-  $('#linkSearch').addEventListener('input',function(){ linkQuery=this.value; renderLinks(); });
-  $('#favOnly').addEventListener('click',function(){
-    favOnly=!favOnly; this.classList.toggle('on',favOnly); renderLinks();
-  });
-  $('#catChips').addEventListener('click',function(e){
-    var chip=e.target.closest('.chip'); if(!chip) return;
-    currentCat=chip.getAttribute('data-cat');
-    renderCats(); renderLinks();
-  });
-  $('#linkGrid').addEventListener('click',function(e){
-    var btn=e.target.closest('[data-act]'); if(!btn) return;
-    var card=e.target.closest('.link'); if(!card) return;
-    var id=card.getAttribute('data-id');
-    var idx=links.findIndex(function(l){ return l.id===id; });
-    if(idx<0) return;
-    var act=btn.getAttribute('data-act');
-    if(act==='fav'){
-      links[idx].fav=!links[idx].fav; save(); renderLinks();
-    } else if(act==='edit'){
-      openLinkModal(links[idx]);
-    } else if(act==='del'){
-      if(confirm('确定删除「'+links[idx].title+'」？')){
-        links.splice(idx,1); save(); renderAll(); toast('已删除链接');
-      }
-    } else if(act==='open'){
-      links[idx].visits=(links[idx].visits||0)+1; save();
-    }
-  });
+  function renderRecords(kind){
+    var st=recState[kind], labels=STATUS[kind];
+    var all=recs.filter(function(r){ return r.kind===kind; });
+    var cnt={want:0,doing:0,done:0};
+    all.forEach(function(r){ if(cnt[r.status]!=null) cnt[r.status]++; });
+    var rated=all.filter(function(r){ return r.rating>0; });
+    var avg=rated.length?(rated.reduce(function(s,r){return s+r.rating;},0)/rated.length).toFixed(1):'—';
+    var summary=document.querySelector('[data-rec-summary="'+kind+'"]');
+    summary.innerHTML='<b>'+labels.done+' '+cnt.done+'</b> · '+labels.doing+' '+cnt.doing+' · '+labels.want+' '+cnt.want+' · 平均 ★'+avg;
 
-  function renderRecs(){
-    var q=recQuery.trim().toLowerCase();
-    var list=recs.filter(function(r){
-      if(recFilter!=='all' && r.status!==recFilter) return false;
+    var chips=document.querySelector('[data-rec-chips="'+kind+'"]');
+    var ch='<div class="chip'+(st.status==='all'?' on':'')+'" data-status="all">全部 ('+all.length+')</div>';
+    ['want','doing','done'].forEach(function(s){
+      ch+='<div class="chip'+(st.status===s?' on':'')+'" data-status="'+s+'">'+labels[s]+' ('+cnt[s]+')</div>';
+    });
+    chips.innerHTML=ch;
+
+    var q=st.q.trim().toLowerCase();
+    var list=all.filter(function(r){
+      if(st.status!=='all' && r.status!==st.status) return false;
       if(q){
-        var hay=(r.title+' '+(r.note||'')+' '+(r.tags||[]).join(' ')).toLowerCase();
+        var hay=(r.title+' '+(r.creator||'')+' '+(r.note||'')+' '+(r.tags||[]).join(' ')).toLowerCase();
         if(hay.indexOf(q)<0) return false;
       }
       return true;
@@ -616,50 +850,107 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
       if((a.date||'')!==(b.date||'')) return (b.date||'').localeCompare(a.date||'');
       return (b.created||0)-(a.created||0);
     });
-    var el=$('#recList');
+    var g=document.querySelector('[data-rec-grid="'+kind+'"]');
     if(!list.length){
-      el.innerHTML='<div class="empty">还没有学习记录，点右上角「＋ 写记录」写下第一条吧。</div>';
+      g.innerHTML='<div class="empty">还没有'+(kind==='book'?'阅读':'观影')+'记录，点右上角按钮添加第一条吧。</div>';
       return;
     }
-    el.innerHTML=list.map(function(r){
-      var done=r.status==='done';
+    g.innerHTML=list.map(function(r){
+      var label=labels[r.status]||labels.want;
       var tags=(r.tags||[]).map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join('');
-      return '<article class="rec'+(done?' done':'')+'" data-id="'+r.id+'">'
-        +'<div class="rhead"><h3>'+esc(r.title)+'</h3>'
-        +'<span class="state '+(done?'done':'doing')+'" data-act="toggle" title="点击切换状态">'+(done?'已完成':'进行中')+'</span>'
-        +'<span class="date">'+esc(r.date||'')+'</span></div>'
-        +(r.note?'<div class="note">'+esc(r.note)+'</div>':'')
-        +(tags?'<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">'+tags+'</div>':'')
-        +'<div class="actions" style="display:flex;gap:6px;margin-top:10px">'
+      var stars='';
+      for(var i=1;i<=5;i++){
+        stars+='<button class="'+(i<=r.rating?'on':'')+'" data-act="rate" data-v="'+i+'" title="'+(i===r.rating?'取消评分':i+' 分')+'">★</button>';
+      }
+      var creatorLabel=(r.kind==='book'?'作者':'导演')+'：';
+      return '<article class="rec-card'+(r.status==='done'?' done':'')+'" data-id="'+r.id+'" data-kind="'+r.kind+'">'
+        +'<div class="rec-top"><span>'+KIND_EMOJI[r.kind]+'</span><h3>'+esc(r.title)+'</h3>'
+        +'<span class="state '+(r.status||'want')+'" data-act="cycle" title="点击切换状态">'+label+'</span></div>'
+        +'<div class="rec-sub">'+creatorLabel+esc(r.creator||'未知')+' · '+esc(r.date||'')+'</div>'
+        +'<div class="stars">'+stars+'</div>'
+        +(tags?'<div class="meta">'+tags+'</div>':'')
+        +(r.note?'<div class="rec-note">'+esc(r.note)+'</div>':'')
+        +'<div class="actions">'
+        +(r.link?'<a class="mini" href="'+esc(r.link)+'" target="_blank" rel="noopener">打开 ↗</a>':'')
         +'<button class="mini" data-act="edit">编辑</button>'
-        +'<button class="mini" data-act="del">删除</button></div></article>';
+        +'<button class="mini" data-act="del">删除</button>'
+        +'</div></article>';
     }).join('');
   }
 
-  $('#recSearch').addEventListener('input',function(){ recQuery=this.value; renderRecs(); });
-  $('#recFilters').addEventListener('click',function(e){
-    var chip=e.target.closest('.chip'); if(!chip) return;
-    recFilter=chip.getAttribute('data-f');
-    $$('.chip',this).forEach(function(c){ c.classList.toggle('on', c===chip); });
-    renderRecs();
+  function renderAll(){
+    renderStats();
+    ['cs','econ','fun'].forEach(renderDomain);
+    renderRecords('book');
+    renderRecords('movie');
+  }
+
+  /* 导航板块事件 */
+  ['cs','econ','fun'].forEach(function(domain){
+    var qEl=document.querySelector('[data-search="'+domain+'"]');
+    qEl.addEventListener('input',function(){ navState[domain].q=this.value; renderDomainGrid(domain); });
+    var favEl=document.querySelector('[data-fav="'+domain+'"]');
+    favEl.addEventListener('click',function(){
+      navState[domain].fav=!navState[domain].fav;
+      this.classList.toggle('on',navState[domain].fav);
+      renderDomainGrid(domain);
+    });
+    var chipsEl=document.querySelector('[data-chips="'+domain+'"]');
+    chipsEl.addEventListener('click',function(e){
+      var chip=e.target.closest('.chip'); if(!chip) return;
+      navState[domain].cat=chip.getAttribute('data-cat');
+      renderDomain(domain);
+    });
+    var gridEl=document.querySelector('[data-grid="'+domain+'"]');
+    gridEl.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-act]'); if(!btn) return;
+      var card=e.target.closest('.link'); if(!card) return;
+      var id=card.getAttribute('data-id');
+      var idx=links.findIndex(function(l){ return l.id===id; });
+      if(idx<0) return;
+      var act=btn.getAttribute('data-act');
+      if(act==='fav'){ links[idx].fav=!links[idx].fav; save(); renderDomain(domain); }
+      else if(act==='edit'){ openLinkModal(links[idx]); }
+      else if(act==='del'){
+        if(confirm('确定删除「'+links[idx].title+'」？')){
+          links.splice(idx,1); save(); renderAll(); toast('已删除链接');
+        }
+      } else if(act==='open'){ links[idx].visits=(links[idx].visits||0)+1; save(); }
+    });
   });
-  $('#recList').addEventListener('click',function(e){
-    var btn=e.target.closest('[data-act]'); if(!btn) return;
-    var card=e.target.closest('.rec'); if(!card) return;
-    var id=card.getAttribute('data-id');
-    var idx=recs.findIndex(function(r){ return r.id===id; });
-    if(idx<0) return;
-    var act=btn.getAttribute('data-act');
-    if(act==='toggle'){
-      recs[idx].status = recs[idx].status==='done' ? 'doing' : 'done';
-      save(); renderAll();
-    } else if(act==='edit'){
-      openRecModal(recs[idx]);
-    } else if(act==='del'){
-      if(confirm('确定删除这条学习记录？')){
-        recs.splice(idx,1); save(); renderAll(); toast('已删除记录');
+
+  /* 记录板块事件 */
+  ['book','movie'].forEach(function(kind){
+    var qEl=document.querySelector('[data-rec-search="'+kind+'"]');
+    qEl.addEventListener('input',function(){ recState[kind].q=this.value; renderRecords(kind); });
+    var chipsEl=document.querySelector('[data-rec-chips="'+kind+'"]');
+    chipsEl.addEventListener('click',function(e){
+      var chip=e.target.closest('.chip'); if(!chip) return;
+      recState[kind].status=chip.getAttribute('data-status');
+      renderRecords(kind);
+    });
+    var gridEl=document.querySelector('[data-rec-grid="'+kind+'"]');
+    gridEl.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-act]'); if(!btn) return;
+      var card=e.target.closest('.rec-card'); if(!card) return;
+      var id=card.getAttribute('data-id');
+      var idx=recs.findIndex(function(r){ return r.id===id; });
+      if(idx<0) return;
+      var act=btn.getAttribute('data-act');
+      if(act==='cycle'){
+        recs[idx].status=STATUS_ORDER[recs[idx].status]||'want';
+        save(); renderAll();
+      } else if(act==='rate'){
+        var v=+btn.getAttribute('data-v');
+        recs[idx].rating=(recs[idx].rating===v?0:v);
+        save(); renderAll();
+      } else if(act==='edit'){ openRecModal(recs[idx]); }
+      else if(act==='del'){
+        if(confirm('确定删除这条记录？')){
+          recs.splice(idx,1); save(); renderAll(); toast('已删除记录');
+        }
       }
-    }
+    });
   });
 
   /* 弹窗 */
@@ -676,17 +967,21 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   });
 
   var linkOverlay=$('#linkOverlay');
-  function openLinkModal(item){
+  function openLinkModal(item, defaultDomain){
+    var domain=item?item.domain:(DOMAINS[defaultDomain]?defaultDomain:'cs');
     $('#linkModalTitle').textContent=item?'编辑链接':'添加链接';
     $('#lf-id').value=item?item.id:'';
     $('#lf-title').value=item?item.title:'';
     $('#lf-url').value=item?item.url:'';
+    $('#lf-domain').value=domain;
     $('#lf-cat').value=item?(item.cat||''):'';
     $('#lf-tags').value=item?((item.tags||[]).join(', ')):'';
     $('#lf-desc').value=item?(item.desc||''):'';
+    updateCatList(domain);
     openOverlay(linkOverlay);
     setTimeout(function(){ $('#lf-title').focus(); },30);
   }
+  $('#lf-domain').addEventListener('change',function(){ updateCatList(this.value); });
   $('#linkForm').addEventListener('submit',function(e){
     e.preventDefault();
     var id=$('#lf-id').value;
@@ -694,8 +989,15 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     var url=$('#lf-url').value.trim();
     if(!title||!url){ toast('请填写名称和链接'); return; }
     if(!/^https?:\/\//i.test(url)) url='https://'+url;
-    var data={ title:title, url:url, cat:$('#lf-cat').value.trim()||'未分类',
-      tags:parseTags($('#lf-tags').value), desc:$('#lf-desc').value.trim() };
+    var domain=$('#lf-domain').value;
+    if(!DOMAINS[domain]) domain='cs';
+    var data={
+      domain:domain,
+      title:title, url:url,
+      cat:$('#lf-cat').value.trim()||DOMAINS[domain].cats[0]||'未分类',
+      tags:parseTags($('#lf-tags').value),
+      desc:$('#lf-desc').value.trim()
+    };
     if(id){
       var idx=links.findIndex(function(l){ return l.id===id; });
       if(idx>=0) Object.assign(links[idx],data);
@@ -708,14 +1010,35 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
   });
 
   var recOverlay=$('#recOverlay');
-  function openRecModal(item){
-    $('#recModalTitle').textContent=item?'编辑记录':'写学习记录';
+  function fillStatusOptions(kind, val){
+    var labels=STATUS[kind]||STATUS.book;
+    var sel=$('#rf-status');
+    sel.innerHTML=['want','doing','done'].map(function(s){
+      return '<option value="'+s+'">'+labels[s]+'</option>';
+    }).join('');
+    sel.value=val||'want';
+  }
+  function syncRecLabels(kind){
+    $('#rf-creatorLabel').textContent=(kind==='book')?'作者':'导演 / 主演';
+  }
+  $('#rf-kind').addEventListener('change',function(){
+    syncRecLabels(this.value);
+    fillStatusOptions(this.value,'want');
+  });
+  function openRecModal(item, defaultKind){
+    var kind=item?item.kind:(defaultKind==='movie'?'movie':'book');
+    $('#recModalTitle').textContent=item?'编辑记录':('添加'+KIND_LABEL[kind]);
     $('#rf-id').value=item?item.id:'';
+    $('#rf-kind').value=kind;
     $('#rf-title').value=item?item.title:'';
+    $('#rf-creator').value=item?(item.creator||''):'';
     $('#rf-date').value=item?(item.date||today()):today();
-    $('#rf-status').value=item?(item.status||'doing'):'doing';
+    $('#rf-rating').value=String(item?(item.rating||0):0);
     $('#rf-tags').value=item?((item.tags||[]).join(', ')):'';
+    $('#rf-link').value=item?(item.link||''):'';
     $('#rf-note').value=item?(item.note||''):'';
+    syncRecLabels(kind);
+    fillStatusOptions(kind,item?(item.status||'want'):'want');
     openOverlay(recOverlay);
     setTimeout(function(){ $('#rf-title').focus(); },30);
   }
@@ -724,20 +1047,27 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
     var id=$('#rf-id').value;
     var title=$('#rf-title').value.trim();
     if(!title){ toast('请填写标题'); return; }
-    var data={ title:title, date:$('#rf-date').value||today(), status:$('#rf-status').value,
-      tags:parseTags($('#rf-tags').value), note:$('#rf-note').value.trim() };
+    var kind=$('#rf-kind').value==='movie'?'movie':'book';
+    var link=$('#rf-link').value.trim();
+    if(link && !/^https?:\/\//i.test(link)) link='https://'+link;
+    var data={
+      kind:kind, title:title, creator:$('#rf-creator').value.trim(),
+      status:$('#rf-status').value||'want', rating:+$('#rf-rating').value||0,
+      date:$('#rf-date').value||today(), tags:parseTags($('#rf-tags').value),
+      note:$('#rf-note').value.trim(), link:link
+    };
     if(id){
       var idx=recs.findIndex(function(r){ return r.id===id; });
       if(idx>=0) Object.assign(recs[idx],data);
-      toast('记录已更新');
+      toast(KIND_LABEL[kind]+'已更新');
     } else {
       recs.unshift(Object.assign({id:uid(),created:Date.now()},data));
-      toast('已保存记录');
+      toast('已保存'+KIND_LABEL[kind]);
     }
     save(); renderAll(); closeOverlay(recOverlay);
   });
 
-  /* 导入导出 */
+  /* 导入导出 / 补充 / 重置 */
   $('#exportBtn').addEventListener('click',function(){
     var blob=new Blob([JSON.stringify({links:links,records:recs,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
     var a=document.createElement('a');
@@ -756,36 +1086,49 @@ footer .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
         var d=JSON.parse(fr.result);
         var nl=d.links, nr=d.records||d.recs;
         if(!Array.isArray(nl)||!Array.isArray(nr)) throw new Error('bad');
-        links=nl; recs=nr; save(); renderAll();
-        $('#importFile').value='';
+        links=normalizeLinks(nl); recs=normalizeRecs(nr);
+        save(); renderAll(); $('#importFile').value='';
         toast('导入成功');
-      }catch(err){
-        $('#importFile').value='';
-        toast('导入失败：JSON 格式不正确');
-      }
+      }catch(err){ $('#importFile').value=''; toast('导入失败：JSON 格式不正确'); }
     };
     fr.readAsText(f);
   });
+  $('#mergeBtn').addEventListener('click',function(){
+    var urls={};
+    links.forEach(function(l){ urls[l.url]=1; });
+    var added=0;
+    SEED_LINKS.forEach(function(s){
+      if(!urls[s.url]){
+        links.push(Object.assign({},s,{id:uid(),created:Date.now()}));
+        urls[s.url]=1; added++;
+      }
+    });
+    if(added){ save(); renderAll(); toast('已补充 '+added+' 条推荐链接'); }
+    else toast('推荐链接都已存在');
+  });
   $('#resetBtn').addEventListener('click',function(){
     if(!confirm('确定恢复默认示例数据？当前数据将被覆盖（建议先导出备份）。')) return;
-    links=JSON.parse(JSON.stringify(SEED_LINKS));
-    recs=JSON.parse(JSON.stringify(SEED_RECS));
+    links=normalizeLinks(JSON.parse(JSON.stringify(SEED_LINKS)));
+    recs=normalizeRecs(JSON.parse(JSON.stringify(SEED_RECS)));
     save(); renderAll(); toast('已恢复默认数据');
   });
 
-  function renderAll(){ renderStats(); renderCats(); renderLinks(); renderRecs(); }
-  $('#addLink').addEventListener('click',function(){ openLinkModal(null); });
-  $('#addRec').addEventListener('click',function(){ openRecModal(null); });
+  $$('[data-add-link]').forEach(function(b){
+    b.addEventListener('click',function(){ openLinkModal(null,b.getAttribute('data-add-link')); });
+  });
+  $$('[data-add-rec]').forEach(function(b){
+    b.addEventListener('click',function(){ openRecModal(null,b.getAttribute('data-add-rec')); });
+  });
 
   load(); renderAll();
-  pullCloud(true);
+  pullCloud();
   var lastPull=0;
   function refreshCloud(){
     if(document.hidden) return;
     var now=Date.now();
     if(now-lastPull<5000) return;
     lastPull=now;
-    pullCloud(false);
+    pullCloud();
   }
   window.addEventListener('focus',refreshCloud);
   document.addEventListener('visibilitychange',refreshCloud);
